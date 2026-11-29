@@ -6,17 +6,17 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.23.0</title>
-      <sparkle:version>1.23.0</sparkle:version>
-      <sparkle:shortVersionString>1.23.0</sparkle:shortVersionString>
+      <title>Version 1.23.1</title>
+      <sparkle:version>1.23.1</sparkle:version>
+      <sparkle:shortVersionString>1.23.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Wed, 25 Nov 2026 11:56:09 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `d9b4a88`.
+      <pubDate>Sun, 29 Nov 2026 12:30:35 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `f036a8a`.
 
-### Added
-- Add the Nova Flat and Nova Flat Light themes (`d9b4a88`)
+### Changed
+- Improve terminal path detection and open agent attachments on first click (`f036a8a`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.23.0/Nova-v1.23.0.dmg" sparkle:edSignature="TH0G7Lpc7307+WxZhuqy8a2C61MTEy/Yld7YSeBzx2JoLeryr7kYVVNFtcclw/JDTaBL1RsxnObpfM5AkgLIAA==" length="8881937" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.23.1/Nova-v1.23.1.dmg" sparkle:edSignature="RtIZilFQ0bAOcilxmHyj7Y7q5Y7/+v1IGRMWxhaOFVTnF/nKstSBVj0tPz555S8gF5rNrcDiSle9K2WDmoMlBg==" length="8882640" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
