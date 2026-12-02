@@ -6,17 +6,17 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.24.0</title>
-      <sparkle:version>1.24.0</sparkle:version>
-      <sparkle:shortVersionString>1.24.0</sparkle:shortVersionString>
+      <title>Version 1.24.1</title>
+      <sparkle:version>1.24.1</sparkle:version>
+      <sparkle:shortVersionString>1.24.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Wed, 02 Dec 2026 19:39:43 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `07aafca`.
+      <pubDate>Wed, 02 Dec 2026 20:39:47 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `6388e11`.
 
-### Added
-- Add voice dictation to terminal panes (`07aafca`)
+### Changed
+- Use a soft click for dictation start and stop cues (`6388e11`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.24.0/Nova-v1.24.0.dmg" sparkle:edSignature="PxhWBZFbAhdx7NwinJ82EU+dnyzPW/dq/8vICO4dEmpmN8kz1bU++crUxnoLoW/PNCxJkn3lExj9B9m2LwROBw==" length="8944520" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.24.1/Nova-v1.24.1.dmg" sparkle:edSignature="L7+mgRs8b00fKLS7/QOBC+/QB1XHsrZ/xquj6INXaO9gexxwEeJpWUCMbDsrriDbH9/EAfIXz9VMZ/5uMNgaDg==" length="8946334" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
