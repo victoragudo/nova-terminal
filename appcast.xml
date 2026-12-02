@@ -6,17 +6,17 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.23.4</title>
-      <sparkle:version>1.23.4</sparkle:version>
-      <sparkle:shortVersionString>1.23.4</sparkle:shortVersionString>
+      <title>Version 1.23.5</title>
+      <sparkle:version>1.23.5</sparkle:version>
+      <sparkle:shortVersionString>1.23.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Wed, 02 Dec 2026 09:54:32 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `588d584`.
+      <pubDate>Wed, 02 Dec 2026 10:41:27 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `4f82f77`.
 
 ### Changed
-- Fit Chrome profile menus within the window and simplify the header (`588d584`)
+- Highlight the focused terminal pane with a frame (`4f82f77`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.23.4/Nova-v1.23.4.dmg" sparkle:edSignature="CZjCvRHNgKiaOZ7gCxffRHK9fe5P5UcP9p4QBTZQtMm2jIIFBoVVz/YO71OxrIKNiJd5RNHTvzVPd0WAvWWLCA==" length="8884364" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.23.5/Nova-v1.23.5.dmg" sparkle:edSignature="zVXNXXOF2PMvrBwn3LlXO06nGL79ZsskB0f/pFh1fvsQ/coxQMDOp2iTePDZ60S8qVwIu/1vwkQ2sOCsANz9Dw==" length="8885729" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
