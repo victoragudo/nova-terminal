@@ -8,7 +8,7 @@ Nova is a terminal for macOS. I wrote it in Rust because I wanted something fast
 
 There is no Electron. The GPU draws the whole interface through Metal.
 
-**Website:** [nova-terminal.pages.dev](https://nova-terminal.pages.dev)
+**Website:** [victoragudo.github.io/nova-terminal](https://victoragudo.github.io/nova-terminal/)
 
 ## Install
 
@@ -22,19 +22,27 @@ You need an Apple Silicon Mac with macOS 13 or newer. Every build is signed and 
 
 **Terminal**
 - Every tab has its own shell. It starts as a login shell, so it loads the same profile as Terminal.app. You can pick a different shell in Settings (`Cmd+,`).
-- Full colors (16, 256 and truecolor), scrollback, selection, search.
+- Full colors (16, 256 and truecolor), selection, search, and 50,000 lines of scrollback per pane.
 - The grid follows the window: resize it, or open the sidebar or the preview, and the terminal reflows to fit.
 - Tabs come back when you open the app again. You can rename them, lock them so they ask before closing, and reorder them by dragging.
-- Links work in TUIs too, even when they wrap across lines, and you can choose which Chrome profile opens them.
+- `Cmd+click` opens links and file paths. Links work in TUIs too, even when they wrap across lines, and you can choose which Chrome profile opens them. Relative paths resolve against the pane's own folder, and paths with spaces or accents work too.
 - When a tab in the background finishes its work, you get a macOS notification. Click it to jump to that tab.
 
 **Split panes**
 - Split the current tab right (`Cmd+D`) or down (`Cmd+Shift+D`). Each pane is its own shell, started in the folder you were in.
+- Add a whole column on the right (`Cmd+Alt+D`) or a whole row at the bottom (`Cmd+Alt+Shift+D`), spanning the full tab.
+- The icons at the right of the terminal header do all of this with one click: dictate, add column, add row, split right, split down, arrange in a grid, side by side or stacked, equalize and close pane. Hover one to see its shortcut.
+- The focused pane gets a thin frame, so you always know where your keys go.
+- New panes start unlocked, even in a locked tab.
 - Drag another tab onto the terminal to put it beside the current one, or drag a pane by its label to move it somewhere else in the split.
 - Double-click a pane's label to give it its own name.
-- `Cmd+Shift+G` arranges every pane in a grid, and `Cmd+Alt+=` gives every pane the same amount of space.
+- `Cmd+Shift+G` arranges every pane in a grid, `Cmd+Alt+Shift+C` lines them up side by side, `Cmd+Alt+Shift+R` stacks them, and `Cmd+Alt+=` splits every row and column evenly.
 - Move between panes with `Cmd+[` and `Cmd+]`, or with `Cmd+Alt` and the arrow keys.
 - Split layouts, pane names and locks come back when you relaunch.
+
+<p align="center">
+  <img src=".github/assets/nova-panes.png" width="100%" alt="Nova with three panes on top and a full-width pane below, the pane icons in the terminal header">
+</p>
 
 **Command palette**
 - `Cmd+K` opens a fuzzy search over every command, open tab, Claude session, theme and artifact.
@@ -49,6 +57,13 @@ You need an Apple Silicon Mac with macOS 13 or newer. Every build is signed and 
 **Git**
 - Branch and status badges in the file tree.
 - A small Git panel with added and deleted line counts, commit, pull and push.
+
+**Dictation**
+- Hold `Cmd+Shift+M` (or click the mic in the terminal header) and talk; release and the text lands at the cursor of the focused pane. A quick tap keeps listening until you press again. A soft click tells you when the mic opens and closes.
+- Nothing to set up: macOS asks for the microphone once, the first time you use it.
+- Recognition is Apple's speech engine: free, no API key, nothing to install. It runs on-device when macOS has the language's model and falls back to Apple's servers otherwise (Settings › Dictation turns the fallback off). The language follows the active keyboard layout, then the macOS preferred languages, unless one is picked in Settings.
+- It adapts to what the pane runs. In the shell you get one plain line, escaped if a quote is open, so you can type `git commit -m "` and dictate the message. In Claude Code or OpenCode you get punctuated prose, and saying "new line" breaks the line.
+- Nothing runs on its own: `Return` inserts, `Cmd+Return` inserts and sends, `Esc` cancels, and `Cmd+Z` right after takes the text back. Language, trigger and auto-send per target live in Settings › Dictation.
 
 **Agents**
 
@@ -78,7 +93,7 @@ If you run AI coding agents, you probably have a few of them going at once in di
 **Remote access**
 - Open your real Nova windows and tabs from any device with a browser: your phone, a tablet or another computer. You see the live terminal and can type into it.
 - The page fits the screen. On a phone you get big keys for Enter, Ctrl-C, Esc, Tab and the arrows. On a laptop or desktop it becomes a wide console.
-- You can switch or close tabs, open new ones, upload files and scroll the whole history. Every split pane shows up as its own tab.
+- You can switch or close tabs, open new ones, upload files and scroll back through the whole history, up to 50,000 lines. Every split pane shows up as its own tab.
 - Browse your Claude sessions from the phone and resume any of them in a new tab on the Mac.
 - By default it goes through a temporary Cloudflare tunnel and keeps the Mac awake. If you prefer, it also works on your LAN or VPN (`NOVA_REMOTE_CLOUDFLARE=0`).
 - If the tunnel dies or the app crashes, a watchdog brings it back and can send you the new URL on Telegram.
@@ -89,7 +104,9 @@ If you run AI coding agents, you probably have a few of them going at once in di
 
 **Looks**
 - An animated nebula background with stars and the odd shooting star.
-- Ten themes: Nova Dark, Nova Light, Enana Blanca, Kilonova, Andromeda, Solar, Aurora, Púlsar, NovaOne and NovaOne Light. `Cmd+Shift+L` cycles through them.
+- Fifteen themes. Ten over the animated nebula: Nova Dark, Nova Light, Enana Blanca, Kilonova, Andromeda, Solar, Aurora, Púlsar, NovaOne and NovaOne Light. Five on a still, plain background that never redraws: Nova Flat, Nova Flat Light, Nova Ember, Nova Paper and Nova Cobalt. `Cmd+Shift+L` cycles through them.
+- Settings (`Cmd+,`) has a page each for general, appearance, terminal, agents, dictation and remote.
+- Light themes use darker ANSI colors, so program output stays readable on a light background.
 - JetBrains Mono and Space Grotesk come inside the app.
 
 <p align="center">
@@ -104,13 +121,16 @@ If you run AI coding agents, you probably have a few of them going at once in di
 | New tab / new window | `Cmd+T` / `Cmd+N` |
 | Close pane or tab | `Cmd+W` |
 | Split right / split down | `Cmd+D` / `Cmd+Shift+D` |
+| Add column / add row | `Cmd+Alt+D` / `Cmd+Alt+Shift+D` |
 | Arrange panes in a grid | `Cmd+Shift+G` |
+| Side by side / stacked | `Cmd+Alt+Shift+C` / `Cmd+Alt+Shift+R` |
 | Equalize pane sizes | `Cmd+Alt+=` |
 | Next / previous pane | `Cmd+]` / `Cmd+[` |
 | Next / previous tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | Toggle sidebar / preview | `Cmd+B` / `Cmd+Alt+B` |
 | Agents | `Cmd+Shift+A` |
 | Claude sessions | `Cmd+Shift+O` |
+| Dictation | `Cmd+Shift+M` |
 | Artifacts / artifact beside terminal | `Cmd+Shift+E` / `Cmd+Alt+E` |
 | Remote session | `Cmd+Shift+R` |
 | Next theme | `Cmd+Shift+L` |
@@ -137,13 +157,14 @@ I care a lot about this part, so here is what Nova actually does:
 | Background | Metal compute kernel (MSL built at runtime), with a CPU fallback |
 | Previews | syntect, resvg, CoreGraphics for PDF, zip |
 | Web content | Native `WKWebView`, only for the Artifacts view |
+| Dictation | Apple's Speech framework and `AVAudioEngine` |
 | Updates | [Sparkle](https://sparkle-project.org) |
 | Remote | Small built-in web server, Cloudflare Tunnel, optional tmux mode |
 
 The source code lives in a private repo. This one has the releases, the update feed and the issue tracker. The code is split into two crates:
 
 - **`crates/nova-engine`**: the terminal core. One PTY, one terminal model and one I/O thread per tab. It has no UI code and only gives the UI owned data (`RenderSnapshot`, `EngineEvent`).
-- **`crates/nova`**: the app itself. Window, tabs, split panes, file tree, previews, Git, themes, settings, Agents view, Claude sessions, Artifacts and the remote.
+- **`crates/nova`**: the app itself. Window, tabs, split panes, file tree, previews, Git, themes, settings, dictation, Agents view, Claude sessions, Artifacts and the remote.
 
 ## Feedback and contributing
 
