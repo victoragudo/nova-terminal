@@ -48,7 +48,7 @@ try {
       "name": "Free Warp Alternative for Mac: Nova Terminal vs Warp",
       "description": "How Nova Terminal compares to Warp on macOS, who should switch and how.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-02",
       "isPartOf": { "@id": "https://victoragudo.github.io/nova-terminal/#website" },
       "about": { "@id": "https://victoragudo.github.io/nova-terminal/#app" },
       "author": { "@type": "Person", "name": "Víctor Agudo", "url": "https://github.com/victoragudo" }
@@ -127,7 +127,7 @@ try {
   </section>
 
   <article class="container prose" style="padding-bottom: 96px">
-    <p class="updated">Updated <time datetime="2026-11-23">November 23, 2026</time> · by Víctor Agudo, the developer of Nova</p>
+    <p class="updated">Updated <time datetime="2026-12-02">December 2, 2026</time> · by Víctor Agudo, the developer of Nova</p>
 
     <h2 id="what-is-nova">What is Nova Terminal?</h2>
     <p><strong>Nova Terminal is a free, native terminal for macOS written in pure Rust.</strong> It renders through Metal with GPUI, the UI framework behind the Zed editor, on top of the <code>alacritty_terminal</code> core. Next to the shell it keeps a file tree that follows <code>cd</code>, instant previews, a Git panel, split panes and an Agents view for Claude Code and OpenCode.</p>
@@ -145,6 +145,7 @@ try {
           <tr><th scope="row">Account</th><td>None, ever</td><td>Needed for AI and cloud features</td></tr>
           <tr><th scope="row">AI approach</th><td>Works with Claude Code and OpenCode, the agents you already pay for</td><td>Its own built-in agent, metered by usage</td></tr>
           <tr><th scope="row">Agent overview</th><td>Agents view: every Claude Code and OpenCode session, approve prompts in place</td><td>Focused on Warp's own agent</td></tr>
+          <tr><th scope="row">Voice input</th><td>Free dictation through Apple's speech engine, shaped for the shell or the agent</td><td>Voice input for its own agent</td></tr>
           <tr><th scope="row">Platforms</th><td>macOS (Apple Silicon)</td><td>macOS, Linux and Windows</td></tr>
           <tr><th scope="row">Built with</th><td>Rust, GPUI on Metal</td><td>Rust, GPU rendered</td></tr>
         </tbody>
@@ -166,8 +167,10 @@ try {
     <h3>Files, previews and Git next to the shell</h3>
     <p>The sidebar re-roots whenever you <code>cd</code>. Create, rename, move and delete files, preview code with syntax colors, images, SVG, PDF and zip listings, and commit, pull or push from a small Git panel.</p>
     <h3>Split panes you can drag around</h3>
-    <p>Split right with <kbd>⌘ D</kbd> or down with <kbd>⌘ ⇧ D</kbd>, add a full column with <kbd>⌘ ⌥ D</kbd> or a full row with <kbd>⌘ ⌥ ⇧ D</kbd>, and even out the sizes with <kbd>⌘ ⌥ =</kbd>. The same actions sit as icons in the terminal header, one click each. Drag a tab onto the terminal to join it and name each pane. Layouts come back when you relaunch.</p>
+    <p>Split right with <kbd>⌘ D</kbd> or down with <kbd>⌘ ⇧ D</kbd>, add a full column with <kbd>⌘ ⌥ D</kbd> or a full row with <kbd>⌘ ⌥ ⇧ D</kbd>, line every pane up side by side or stacked, and even out the sizes with <kbd>⌘ ⌥ =</kbd>. The same actions sit as icons in the terminal header, one click each. Drag a tab onto the terminal to join it and name each pane. Layouts come back when you relaunch.</p>
     <img class="shot" src="../assets/nova-panes.webp" width="1440" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin-block: 8px 24px" alt="Nova with three panes on top and a full-width pane below, the pane icons in the terminal header">
+    <h3>Talk instead of typing</h3>
+    <p>Hold <kbd>⌘ ⇧ M</kbd> and speak. In the shell you get one plain line, escaped if a quote is open, so you can start <code>git commit -m "</code> and dictate the message. In Claude Code or OpenCode you get punctuated prose. It runs on Apple's speech engine: free, no account, no credits, and nothing is sent until you press Return.</p>
     <h3>Your tabs on your phone</h3>
     <p>Nova Remote opens your real windows in any browser, through a Cloudflare tunnel or your LAN. Watch an agent work from the couch and type back, with big keys for Enter, Ctrl-C, Esc and the arrows.</p>
     <h3>Fast, and quiet on the battery</h3>

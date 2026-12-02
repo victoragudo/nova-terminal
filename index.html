@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova Terminal: Native Mac Terminal for Claude Code and AI Agents</title>
-<meta name="description" content="Nova is a free, GPU-rendered macOS terminal in Rust and a Warp alternative built for Claude Code and OpenCode, with split panes, file tree, previews and Git.">
+<meta name="description" content="Nova is a free, GPU-rendered macOS terminal in Rust and a Warp alternative built for Claude Code and OpenCode, with split panes, voice dictation, file tree, previews and Git.">
 <link rel="canonical" href="https://victoragudo.github.io/nova-terminal/">
 <meta name="theme-color" content="#07070d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nova Terminal">
 <meta property="og:title" content="Nova Terminal: Native Mac Terminal for Claude Code and AI Agents">
-<meta property="og:description" content="GPU-rendered with Metal. Split panes, files, previews, Git, your AI agents and remote access in one native window.">
+<meta property="og:description" content="GPU-rendered with Metal. Split panes, voice dictation, files, previews, Git, your AI agents and remote access in one native window.">
 <meta property="og:url" content="https://victoragudo.github.io/nova-terminal/">
 <meta property="og:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -65,7 +65,7 @@ try {
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Terminal emulator",
       "operatingSystem": "macOS 13 or newer (Apple Silicon)",
-      "description": "A free, GPU-rendered macOS terminal written in Rust, with split panes, a file tree, previews, Git, an Agents view for Claude Code and OpenCode, and remote access from a phone.",
+      "description": "A free, GPU-rendered macOS terminal written in Rust, with split panes, voice dictation, a file tree, previews, Git, an Agents view for Claude Code and OpenCode, and remote access from a phone.",
       "url": "https://victoragudo.github.io/nova-terminal/",
       "downloadUrl": "https://github.com/victoragudo/nova-terminal/releases/latest",
       "installUrl": "https://github.com/victoragudo/nova-terminal/releases/latest",
@@ -80,13 +80,14 @@ try {
       "featureList": [
         "GPU rendering through Metal",
         "Split panes",
+        "Free voice dictation for the shell and Claude Code",
         "File tree that follows cd",
         "Previews for code, images, SVG, PDF and archives",
         "Built-in Git panel",
         "Agents view for Claude Code and OpenCode",
         "Claude Code session finder and resume",
         "Remote access from a phone browser",
-        "Ten themes"
+        "Fifteen themes"
       ],
       "author": { "@id": "https://victoragudo.github.io/nova-terminal/#author" },
       "sameAs": ["https://github.com/victoragudo/nova-terminal"],
@@ -95,7 +96,7 @@ try {
     {
       "@type": "FAQPage",
       "@id": "https://victoragudo.github.io/nova-terminal/#faq",
-      "mainEntity": [{"@type": "Question", "name": "Is Nova Terminal free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer. There are no paid plans, no AI credits and no account to create. Download the DMG from GitHub, drag Nova to Applications and it keeps itself up to date with Sparkle."}}, {"@type": "Question", "name": "Is Nova a good alternative to Warp?", "acceptedAnswer": {"@type": "Answer", "text": "Nova suits developers who want a modern, GPU-rendered Mac terminal without an account or a built-in AI plan. Instead of its own agent, Nova works with the agents you already run, like Claude Code and OpenCode, and adds a file tree, previews, Git and remote access."}}, {"@type": "Question", "name": "What is the best terminal for Claude Code on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "A good terminal for Claude Code renders fast output smoothly, supports Shift+Enter for new lines and makes it easy to juggle several sessions. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place."}}, {"@type": "Question", "name": "Does Nova work with my existing zsh or bash setup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings."}}, {"@type": "Question", "name": "Does Nova run on Linux, Windows or Intel Macs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nova is a native macOS app built on Metal and currently ships for Apple Silicon Macs running macOS 13 or newer."}}]
+      "mainEntity": [{"@type": "Question", "name": "Is Nova Terminal free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer. There are no paid plans, no AI credits and no account to create. Download the DMG from GitHub, drag Nova to Applications and it keeps itself up to date with Sparkle."}}, {"@type": "Question", "name": "Is Nova a good alternative to Warp?", "acceptedAnswer": {"@type": "Answer", "text": "Nova suits developers who want a modern, GPU-rendered Mac terminal without an account or a built-in AI plan. Instead of its own agent, Nova works with the agents you already run, like Claude Code and OpenCode, and adds a file tree, previews, Git and remote access."}}, {"@type": "Question", "name": "What is the best terminal for Claude Code on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "A good terminal for Claude Code renders fast output smoothly, supports Shift+Enter for new lines and makes it easy to juggle several sessions. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place."}}, {"@type": "Question", "name": "Does Nova work with my existing zsh or bash setup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings."}}, {"@type": "Question", "name": "Can I talk to Claude Code instead of typing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hold Cmd+Shift+M in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and \"new line\" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return."}}, {"@type": "Question", "name": "Does Nova run on Linux, Windows or Intel Macs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nova is a native macOS app built on Metal and currently ships for Apple Silicon Macs running macOS 13 or newer."}}]
     }
   ]
 }
@@ -153,7 +154,7 @@ try {
     <div class="glance container">
       <div><h3>GPU rendered</h3><p>GPUI on Metal, the UI framework behind Zed.</p></div>
       <div><h3>Pure Rust</h3><p>alacritty_terminal at the core, no web stack.</p></div>
-      <div><h3>10 themes</h3><p>From Nova Dark to NovaOne Light.</p></div>
+      <div><h3>15 themes</h3><p>Ten over a living nebula, five on a still backdrop.</p></div>
       <div><h3>Signed and notarized</h3><p>Sparkle keeps it up to date.</p></div>
     </div>
   </section>
@@ -193,6 +194,21 @@ try {
         <h3>Command palette</h3>
         <p>Cmd+K searches every command, open tab, Claude session, theme and artifact. Type <code>sessions:</code> or <code>tabs:</code> to narrow it down.</p>
       </li>
+      <li class="card">
+        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Voice dictation</h3>
+        <p>Hold <kbd>⌘ ⇧ M</kbd> and talk. The shell gets one plain line, Claude Code gets punctuated prose. Free, no API key, nothing to set up, and it never runs on its own.</p>
+      </li>
+      <li class="card">
+        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+        <h3>Click any path</h3>
+        <p><kbd>⌘</kbd>-click links and file paths, relative ones included, resolved from the pane's own folder. Spaces and accents work too.</p>
+      </li>
+      <li class="card">
+        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/><path d="M18 14v6M15.5 17.5 18 20l2.5-2.5"/></svg></div>
+        <h3>Deep scrollback</h3>
+        <p>50,000 lines per pane, so long agent runs and build logs are still there when you scroll back, on the Mac or from your phone.</p>
+      </li>
     </ul>
   </section>
 
@@ -205,7 +221,7 @@ try {
         <p class="section-lead">The icons at the right of the terminal header add a column or a row, split the pane you are in, and tidy everything up.</p>
         <ul class="bullets">
           <li><span class="dot" style="background: var(--accent)" aria-hidden="true"></span><span><strong>Add column, add row.</strong> <span>A new shell spanning the full height or width, with <kbd>⌘ ⌥ D</kbd> and <kbd>⌘ ⌥ ⇧ D</kbd>.</span></span></li>
-          <li><span class="dot" style="background: var(--green)" aria-hidden="true"></span><span><strong>Grid and equalize.</strong> <span>Lay every pane out in a grid, or split each row and column evenly.</span></span></li>
+          <li><span class="dot" style="background: var(--green)" aria-hidden="true"></span><span><strong>Grid, side by side, stacked.</strong> <span>Lay every pane out in a grid, one row or one column, or split each row and column evenly. A thin frame marks the focused pane.</span></span></li>
           <li><span class="dot" style="background: var(--amber)" aria-hidden="true"></span><span><strong>Name and drag.</strong> <span>Label each pane, drag tabs in and panes around. Layouts come back on relaunch.</span></span></li>
         </ul>
       </div>
@@ -239,7 +255,7 @@ try {
         <p class="section-lead">Open your real Nova windows on a phone, a tablet or another computer. Watch output stream in and type back.</p>
         <ul class="tiles">
           <li class="tile"><strong>Big keys on phones</strong><p>Enter, Ctrl-C, Esc, Tab and arrows.</p></li>
-          <li class="tile"><strong>Tabs and uploads</strong><p>Switch, open or close tabs and send files.</p></li>
+          <li class="tile"><strong>Tabs and uploads</strong><p>Switch, open or close tabs, send files and scroll the full history.</p></li>
           <li class="tile"><strong>Tunnel or LAN</strong><p>Cloudflare Tunnel by default, LAN or VPN if you prefer.</p></li>
           <li class="tile"><strong>Resume sessions</strong><p>Open any Claude session straight from your phone.</p></li>
         </ul>
@@ -265,9 +281,9 @@ try {
       <div class="panel-head">
         <div>
           <p class="eyebrow">Looks</p>
-          <h2 id="themes-title" class="section-title">Ten themes over a living nebula.</h2>
+          <h2 id="themes-title" class="section-title">Fifteen themes, animated or still.</h2>
         </div>
-        <p>Nova Dark, Nova Light, Enana Blanca, Kilonova, Andromeda, Solar, Aurora, Púlsar, NovaOne and NovaOne Light. JetBrains Mono and Space Grotesk ship inside the app.</p>
+        <p>Ten over a living nebula: Nova Dark, Nova Light, Enana Blanca, Kilonova, Andromeda, Solar, Aurora, Púlsar, NovaOne and NovaOne Light. Five on a still backdrop that never redraws: Nova Flat, Nova Flat Light, Nova Ember, Nova Paper and Nova Cobalt. JetBrains Mono and Space Grotesk ship inside the app.</p>
       </div>
       <img class="shot" src="assets/nova-themes.webp" width="1080" height="675" loading="lazy" decoding="async" alt="Nova Terminal cycling through its themes, starting with NovaOne">
     </div>
@@ -298,6 +314,7 @@ try {
       <li><span>Split right</span><kbd>⌘ D</kbd></li>
       <li><span>Add column</span><kbd>⌘ ⌥ D</kbd></li>
       <li><span>Equalize panes</span><kbd>⌘ ⌥ =</kbd></li>
+      <li><span>Dictation</span><kbd>⌘ ⇧ M</kbd></li>
       <li><span>Agents</span><kbd>⌘ ⇧ A</kbd></li>
       <li><span>Claude sessions</span><kbd>⌘ ⇧ O</kbd></li>
     </ul>
@@ -332,6 +349,10 @@ try {
       <details>
         <summary>Does Nova work with my existing zsh or bash setup?</summary>
         <p>Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings.</p>
+      </details>
+      <details>
+        <summary>Can I talk to Claude Code instead of typing?</summary>
+        <p>Yes. Hold <kbd>⌘ ⇧ M</kbd> in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and "new line" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return.</p>
       </details>
       <details>
         <summary>Does Nova run on Linux, Windows or Intel Macs?</summary>
