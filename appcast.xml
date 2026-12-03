@@ -6,17 +6,20 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.24.1</title>
-      <sparkle:version>1.24.1</sparkle:version>
-      <sparkle:shortVersionString>1.24.1</sparkle:shortVersionString>
+      <title>Version 1.24.2</title>
+      <sparkle:version>1.24.2</sparkle:version>
+      <sparkle:shortVersionString>1.24.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Wed, 02 Dec 2026 20:39:47 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `6388e11`.
+      <pubDate>Thu, 03 Dec 2026 08:56:35 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `caa9ffa`.
 
 ### Changed
-- Use a soft click for dictation start and stop cues (`6388e11`)
+- Choose the dictation microphone and fix settings dropdown placement (`caa9ffa`)
+- Drop an inaccurate voice input row from the Warp comparison [skip ci] (`4141daa`)
+- Sync AGENTS.md with CLAUDE.md and refresh the theme notes [skip ci] (`c56399c`)
+- Document dictation and recent features on the README and website [skip ci] (`fe6771e`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.24.1/Nova-v1.24.1.dmg" sparkle:edSignature="L7+mgRs8b00fKLS7/QOBC+/QB1XHsrZ/xquj6INXaO9gexxwEeJpWUCMbDsrriDbH9/EAfIXz9VMZ/5uMNgaDg==" length="8946334" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.24.2/Nova-v1.24.2.dmg" sparkle:edSignature="rtCtOZa1eoITkuJmrs+tSVbkzU3rFa6dK5Q8I7mb/68mLlS74grUFiJiZ8/jWrrAx21KSTAe/vdpRA/rn01wCQ==" length="8961055" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
