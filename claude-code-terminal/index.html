@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Best Terminal for Claude Code on Mac: Nova Terminal</title>
-<meta name="description" content="Nova is a free Mac terminal built for Claude Code and OpenCode: see every agent at once, approve prompts in place and resume any session.">
+<title>Best Terminal for Claude Code on Mac and Windows: Nova Terminal</title>
+<meta name="description" content="Nova is a free terminal for Mac and Windows built for Claude Code and OpenCode: see every agent at once, approve prompts in place and resume any session.">
 <link rel="canonical" href="https://victoragudo.github.io/nova-terminal/claude-code-terminal/">
 <meta name="theme-color" content="#07070d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
@@ -14,15 +14,15 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nova Terminal">
-<meta property="og:title" content="The Mac Terminal Built for Claude Code">
-<meta property="og:description" content="See every Claude Code and OpenCode session at once, approve prompts in place and resume any session. Free and native on macOS.">
+<meta property="og:title" content="The Mac and Windows Terminal Built for Claude Code">
+<meta property="og:description" content="See every Claude Code and OpenCode session at once, approve prompts in place and resume any session. Free and native on macOS and Windows.">
 <meta property="og:url" content="https://victoragudo.github.io/nova-terminal/claude-code-terminal/">
 <meta property="og:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Nova Terminal on a Mac with a remote session open on a phone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Mac Terminal Built for Claude Code">
+<meta name="twitter:title" content="The Mac and Windows Terminal Built for Claude Code">
 <meta name="twitter:description" content="See every Claude Code and OpenCode session at once, approve prompts in place and resume any session.">
 <meta name="twitter:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 
@@ -45,7 +45,7 @@ try {
       "@type": "WebPage",
       "@id": "https://victoragudo.github.io/nova-terminal/claude-code-terminal/#page",
       "url": "https://victoragudo.github.io/nova-terminal/claude-code-terminal/",
-      "name": "Best Terminal for Claude Code on Mac: Nova Terminal",
+      "name": "Best Terminal for Claude Code on Mac and Windows: Nova Terminal",
       "description": "What to look for in a terminal for Claude Code, and how Nova handles several agents at once.",
       "inLanguage": "en",
       "dateModified": "2026-12-02",
@@ -65,10 +65,10 @@ try {
       "name": "How to set up Nova for Claude Code",
       "totalTime": "PT2M",
       "step": [
-        { "@type": "HowToStep", "position": 1, "text": "Download the latest Nova DMG from GitHub and drag Nova to Applications." },
+        { "@type": "HowToStep", "position": 1, "text": "Download Nova from GitHub: on a Mac, drag the app from the DMG to Applications; on Windows, unzip Nova.exe and run it." },
         { "@type": "HowToStep", "position": 2, "text": "Open Nova and run claude in a tab. Your login shell loads your usual PATH, so the existing Claude Code install works as is." },
-        { "@type": "HowToStep", "position": 3, "text": "Start more agents in other tabs or split panes with Cmd+D." },
-        { "@type": "HowToStep", "position": 4, "text": "Press Cmd+Shift+A to open the Agents view and see which session needs you." }
+        { "@type": "HowToStep", "position": 3, "text": "Start more agents in other tabs or split panes with Cmd+D on a Mac or Ctrl+Shift+D on Windows." },
+        { "@type": "HowToStep", "position": 4, "text": "Press Cmd+Shift+A on a Mac or Ctrl+Shift+A on Windows to open the Agents view and see which session needs you." }
       ]
     },
     {
@@ -76,9 +76,9 @@ try {
       "mainEntity": [
         { "@type": "Question", "name": "What is the best terminal for Claude Code on Mac?", "acceptedAnswer": { "@type": "Answer", "text": "The best terminal for Claude Code renders streaming output smoothly, supports Shift+Enter for new lines and makes several sessions easy to manage. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place." } },
         { "@type": "Question", "name": "Does Shift+Enter work for new lines in Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nova sends a newline on Shift+Enter out of the box, so you can write multi-line prompts in Claude Code without running /terminal-setup or changing key bindings." } },
-        { "@type": "Question", "name": "Does Nova work with OpenCode too?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Agents view finds both Claude Code and OpenCode sessions running on your Mac, and attachment previews understand the image and PDF placeholders of both tools." } },
+        { "@type": "Question", "name": "Does Nova work with OpenCode too?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Agents view finds both Claude Code and OpenCode sessions running on your computer, and attachment previews understand the image and PDF placeholders of both tools." } },
         { "@type": "Question", "name": "Can I use several Claude Code accounts?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nova reads every Claude Code config folder, the default ~/.claude and each profile under ~/.claude-profiles, so the Agents view and the session finder cover all your accounts. Resuming a session reopens it with the right config folder." } },
-        { "@type": "Question", "name": "Is Nova made by Anthropic?", "acceptedAnswer": { "@type": "Answer", "text": "No. Nova is an independent macOS terminal by Víctor Agudo. It works with Claude Code by reading the session files Claude Code keeps on your Mac, with nothing to configure." } }
+        { "@type": "Question", "name": "Is Nova made by Anthropic?", "acceptedAnswer": { "@type": "Answer", "text": "No. Nova is an independent terminal for macOS and Windows by Víctor Agudo. It works with Claude Code by reading the session files Claude Code keeps on your computer, with nothing to configure." } }
       ]
     }
   ]
@@ -101,6 +101,7 @@ try {
       <li><a href="../warp-alternative/">vs Warp</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li class="menu-download"><a data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for macOS</a></li>
+      <li class="menu-download"><a data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Windows</a></li>
     </ul>
     <div class="nav-actions">
       <button type="button" class="icon-button" data-theme-toggle aria-label="Switch theme">
@@ -124,16 +125,20 @@ try {
         <li aria-current="page">Terminal for Claude Code</li>
       </ol>
     </nav>
-    <h1>The Mac terminal built for Claude Code.</h1>
-    <p class="lead">Run five agents and still know which one needs you. Nova is a free, native macOS terminal that tracks every Claude Code and OpenCode session, lets you approve prompts in place and resumes any past conversation in a keystroke.</p>
+    <h1>The terminal built for Claude Code.</h1>
+    <p class="lead">Run five agents and still know which one needs you. Nova is a free, native terminal for macOS and Windows that tracks every Claude Code and OpenCode session, lets you approve prompts in place and resumes any past conversation in a keystroke.</p>
     <div class="actions">
       <a class="button button-primary button-lg" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         Download Nova for macOS
       </a>
+      <a class="button button-ghost button-lg" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Download for Windows
+      </a>
       <a class="button button-ghost button-lg" href="#agents-view">See the Agents view</a>
     </div>
-    <p class="fine">Free · no account · Apple Silicon · macOS 13 or newer</p>
+    <p class="fine">Free · no account · Apple Silicon with macOS 13 or newer · Windows 10 and 11, 64-bit</p>
     <img class="shot" src="../assets/nova-agents.webp" width="1440" height="900" alt="Nova Agents view listing three Claude Code sessions grouped by status" fetchpriority="high">
   </section>
 
@@ -143,29 +148,30 @@ try {
     <h2 id="what-makes-a-good-terminal">What makes a good terminal for Claude Code?</h2>
     <p><strong>A good terminal for Claude Code keeps up with fast streaming output, handles multi-line prompts and makes several agents easy to follow.</strong> Most terminals cover the first two. The third is where your day goes: tabs pile up, and you keep checking each one to see whether an agent is done or stuck on a question.</p>
     <ul>
-      <li><strong>Smooth output.</strong> Nova draws on the GPU through Metal, and each frame copies the screen and lets go of the lock at once, so long diffs never stall the UI.</li>
+      <li><strong>Smooth output.</strong> Nova draws on the GPU, through Metal on the Mac and Direct3D on Windows, and each frame copies the screen and lets go of the lock at once, so long diffs never stall the UI.</li>
       <li><strong>Shift+Enter just works.</strong> New lines in a prompt need no <code>/terminal-setup</code> and no custom key bindings.</li>
       <li><strong>One view for every agent.</strong> The Agents view tells you which session needs you, which is working and which is idle.</li>
     </ul>
 
     <h2 id="agents-view">See every agent at once</h2>
-    <p>Press <kbd>⌘ ⇧ A</kbd>. Nova finds every Claude Code and OpenCode session running on your Mac, including subagents and Claude Code profiles, with nothing to set up. Sessions are grouped into <strong>Needs you</strong>, <strong>Working</strong> and <strong>Idle</strong>.</p>
+    <p>Press <kbd>⌘ ⇧ A</kbd>. Nova finds every Claude Code and OpenCode session running on your computer, including subagents and Claude Code profiles, with nothing to set up. Sessions are grouped into <strong>Needs you</strong>, <strong>Working</strong> and <strong>Idle</strong>.</p>
+    <p>On Windows, Nova's shortcuts use <kbd>Ctrl ⇧</kbd> where the Mac uses <kbd>⌘</kbd> (<kbd>Ctrl ⇧ A</kbd>, <kbd>Ctrl ⇧ M</kbd>, <kbd>Ctrl ⇧ O</kbd>), and the <kbd>Ctrl ⇧ K</kbd> palette shows each command with its keys.</p>
     <p>Click one to see its project, branch, how long it has been running, how much context it uses and its last steps: edits, commands, reads, searches and messages. <strong>Go to tab</strong> jumps to its terminal.</p>
 
     <h2 id="dictation">Talk to Claude Code instead of typing</h2>
-    <p>Press <kbd>⌘ ⇧ M</kbd> in the pane where Claude Code runs and speak. Nova sees it is an agent and writes punctuated prose; say "new line" to break the line. The prompt is inserted, never sent: press <kbd>Return</kbd> to send it, or <kbd>⌘ Z</kbd> to take it back. It uses Apple's speech engine, so it is free, needs no API key and asks only for the microphone the first time. The language follows your keyboard.</p>
+    <p>Press <kbd>⌘ ⇧ M</kbd> in the pane where Claude Code runs and speak. Nova sees it is an agent and writes punctuated prose; say "new line" to break the line. The prompt is inserted, never sent: press <kbd>Return</kbd> to send it, or <kbd>⌘ Z</kbd> to take it back. It uses the system's own speech engine (Apple's on the Mac, Windows speech recognition on Windows), so it is free, needs no API key and asks only for the microphone the first time. The language follows your keyboard.</p>
 
     <h2 id="approve">Approve permission prompts without switching tabs</h2>
     <p>When an agent stops to ask for permission, the question shows up in the Agents view. Approve it or interrupt the agent from there, and move on to the next one.</p>
 
     <h2 id="sessions">Find and resume any Claude Code session</h2>
-    <p><kbd>⌘ ⇧ O</kbd> lists every Claude Code session you have ever run, across all your profiles, with full-text search over the conversations. Open one and Nova resumes it in a new tab, in the folder it started from. <kbd>⌘ Y</kbd> shows the whole conversation, and you can rename sessions or move old ones to the Trash.</p>
+    <p><kbd>⌘ ⇧ O</kbd> lists every Claude Code session you have ever run, across all your profiles, with full-text search over the conversations. Open one and Nova resumes it in a new tab, in the folder it started from. <kbd>⌘ Y</kbd> shows the whole conversation, and you can rename sessions or move old ones to the Trash (the Recycle Bin on Windows).</p>
 
     <h2 id="notifications">Know when a background agent finishes</h2>
-    <p>When a tab in the background finishes its work, Nova sends a native macOS notification. Click it and you land on that tab.</p>
+    <p>When a tab in the background finishes its work, Nova sends a native macOS or Windows notification. Click it and you land on that tab.</p>
 
     <h2 id="remote">Check on your agents from your phone</h2>
-    <p>Nova Remote opens your live tabs in any browser. Watch an agent stream its output, answer a question with big keys for Enter, Ctrl-C, Esc and the arrows, or browse your Claude sessions and resume one on the Mac.</p>
+    <p>Nova Remote opens your live tabs in any browser. Watch an agent stream its output, answer a question with big keys for Enter, Ctrl-C, Esc and the arrows, or browse your Claude sessions and resume one on your computer.</p>
 
     <h2 id="attachments">See what you sent the agent</h2>
     <p>Hover an <code>[Image #1]</code> or <code>[Pasted text #2]</code> placeholder in the terminal to preview what the agent received. <kbd>⌘</kbd>-click opens the file.</p>
@@ -173,10 +179,10 @@ try {
 
     <h2 id="setup">How to set up Nova for Claude Code</h2>
     <ol>
-      <li><a data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download the latest DMG</a> and drag Nova to Applications.</li>
+      <li>Download Nova: on a Mac, <a data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">get the DMG</a> and drag Nova to Applications; on Windows, <a data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">get the zip</a>, unzip <code>Nova.exe</code> and run it.</li>
       <li>Open Nova and run <code>claude</code>. Your login shell loads your usual <code>PATH</code>, so the Claude Code you already installed works as is.</li>
-      <li>Start more agents in other tabs, or split with <kbd>⌘ D</kbd>.</li>
-      <li>Press <kbd>⌘ ⇧ A</kbd> to see which session needs you.</li>
+      <li>Start more agents in other tabs, or split with <kbd>⌘ D</kbd> (<kbd>Ctrl ⇧ D</kbd> on Windows).</li>
+      <li>Press <kbd>⌘ ⇧ A</kbd> (<kbd>Ctrl ⇧ A</kbd> on Windows) to see which session needs you.</li>
     </ol>
     <p>Coming from Warp? Read <a href="../warp-alternative/">how Nova compares to Warp</a>.</p>
 
@@ -192,7 +198,7 @@ try {
       </details>
       <details>
         <summary>Does Nova work with OpenCode too?</summary>
-        <p>Yes. The Agents view finds both Claude Code and OpenCode sessions running on your Mac, and attachment previews understand the image and PDF placeholders of both tools.</p>
+        <p>Yes. The Agents view finds both Claude Code and OpenCode sessions running on your computer, and attachment previews understand the image and PDF placeholders of both tools.</p>
       </details>
       <details>
         <summary>Can I use several Claude Code accounts?</summary>
@@ -200,7 +206,7 @@ try {
       </details>
       <details>
         <summary>Is Nova made by Anthropic?</summary>
-        <p>No. Nova is an independent macOS terminal by Víctor Agudo. It works with Claude Code by reading the session files Claude Code keeps on your Mac, with nothing to configure.</p>
+        <p>No. Nova is an independent terminal for macOS and Windows by Víctor Agudo. It works with Claude Code by reading the session files Claude Code keeps on your computer, with nothing to configure.</p>
       </details>
     </div>
 
@@ -215,11 +221,15 @@ try {
       <div class="actions">
         <a class="button button-primary button-lg" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download latest DMG
+          Download for macOS
+        </a>
+        <a class="button button-ghost button-lg" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download for Windows
         </a>
         <a class="button button-ghost button-lg" href="../">See all features</a>
       </div>
-      <p class="fine mono">Apple Silicon · macOS 13+ · signed and notarized</p>
+      <p class="fine mono">Apple Silicon · macOS 13+ · signed and notarized<br>Windows 10 and 11 · 64-bit · portable zip with SHA-256</p>
     </div>
   </section>
 

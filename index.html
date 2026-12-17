@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Terminal: Native Mac Terminal for Claude Code and AI Agents</title>
-<meta name="description" content="Nova is a free, GPU-rendered macOS terminal in Rust and a Warp alternative built for Claude Code and OpenCode, with split panes, voice dictation, file tree, previews and Git.">
+<title>Nova Terminal: Native Mac and Windows Terminal for Claude Code and AI Agents</title>
+<meta name="description" content="Nova is a free, GPU-rendered terminal in Rust for macOS and Windows, and a Warp alternative built for Claude Code and OpenCode, with split panes, voice dictation, file tree, previews and Git.">
 <link rel="canonical" href="https://victoragudo.github.io/nova-terminal/">
 <meta name="theme-color" content="#07070d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
@@ -14,8 +14,8 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nova Terminal">
-<meta property="og:title" content="Nova Terminal: Native Mac Terminal for Claude Code and AI Agents">
-<meta property="og:description" content="GPU-rendered with Metal. Split panes, voice dictation, files, previews, Git, your AI agents and remote access in one native window.">
+<meta property="og:title" content="Nova Terminal: Native Mac and Windows Terminal for Claude Code and AI Agents">
+<meta property="og:description" content="GPU-rendered with Metal on the Mac and Direct3D on Windows. Split panes, voice dictation, files, previews, Git, your AI agents and remote access in one native window.">
 <meta property="og:url" content="https://victoragudo.github.io/nova-terminal/">
 <meta property="og:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,8 +23,8 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Nova Terminal on a Mac with a remote session open on a phone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nova Terminal: Native Mac Terminal for AI Agents">
-<meta name="twitter:description" content="A free, native macOS terminal written in Rust, with an Agents view for Claude Code and OpenCode.">
+<meta name="twitter:title" content="Nova Terminal: Native Mac and Windows Terminal for AI Agents">
+<meta name="twitter:description" content="A free, native terminal for macOS and Windows written in Rust, with an Agents view for Claude Code and OpenCode.">
 <meta name="twitter:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 
 <script>
@@ -64,8 +64,8 @@ try {
       "alternateName": "Nova",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Terminal emulator",
-      "operatingSystem": "macOS 13 or newer (Apple Silicon)",
-      "description": "A free, GPU-rendered macOS terminal written in Rust, with split panes, voice dictation, a file tree, previews, Git, an Agents view for Claude Code and OpenCode, and remote access from a phone.",
+      "operatingSystem": "macOS 13 or newer (Apple Silicon), Windows 10 version 1809 or newer and Windows 11 (x64)",
+      "description": "A free, GPU-rendered terminal for macOS and Windows written in Rust, with split panes, voice dictation, a file tree, previews, Git, an Agents view for Claude Code and OpenCode, and remote access from a phone.",
       "url": "https://victoragudo.github.io/nova-terminal/",
       "downloadUrl": "https://github.com/victoragudo/nova-terminal/releases/latest",
       "installUrl": "https://github.com/victoragudo/nova-terminal/releases/latest",
@@ -96,7 +96,7 @@ try {
     {
       "@type": "FAQPage",
       "@id": "https://victoragudo.github.io/nova-terminal/#faq",
-      "mainEntity": [{"@type": "Question", "name": "Is Nova Terminal free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer. There are no paid plans, no AI credits and no account to create. Download the DMG from GitHub, drag Nova to Applications and it keeps itself up to date with Sparkle."}}, {"@type": "Question", "name": "Is Nova a good alternative to Warp?", "acceptedAnswer": {"@type": "Answer", "text": "Nova suits developers who want a modern, GPU-rendered Mac terminal without an account or a built-in AI plan. Instead of its own agent, Nova works with the agents you already run, like Claude Code and OpenCode, and adds a file tree, previews, Git and remote access."}}, {"@type": "Question", "name": "What is the best terminal for Claude Code on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "A good terminal for Claude Code renders fast output smoothly, supports Shift+Enter for new lines and makes it easy to juggle several sessions. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place."}}, {"@type": "Question", "name": "Does Nova work with my existing zsh or bash setup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings."}}, {"@type": "Question", "name": "Can I talk to Claude Code instead of typing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hold Cmd+Shift+M in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and \"new line\" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return."}}, {"@type": "Question", "name": "Does Nova run on Linux, Windows or Intel Macs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nova is a native macOS app built on Metal and currently ships for Apple Silicon Macs running macOS 13 or newer."}}]
+      "mainEntity": [{"@type": "Question", "name": "Is Nova Terminal free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer and for 64-bit Windows 10 and 11. There are no paid plans, no AI credits and no account to create. On a Mac, download the DMG, drag Nova to Applications and it keeps itself up to date with Sparkle. On Windows, unzip Nova.exe anywhere and run it; it updates itself too."}}, {"@type": "Question", "name": "Is Nova a good alternative to Warp?", "acceptedAnswer": {"@type": "Answer", "text": "Nova suits developers who want a modern, GPU-rendered Mac terminal without an account or a built-in AI plan. Instead of its own agent, Nova works with the agents you already run, like Claude Code and OpenCode, and adds a file tree, previews, Git and remote access."}}, {"@type": "Question", "name": "What is the best terminal for Claude Code on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "A good terminal for Claude Code renders fast output smoothly, supports Shift+Enter for new lines and makes it easy to juggle several sessions. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place."}}, {"@type": "Question", "name": "Does Nova work with my existing zsh or bash setup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings."}}, {"@type": "Question", "name": "Can I talk to Claude Code instead of typing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hold Cmd+Shift+M in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and \"new line\" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return."}}, {"@type": "Question", "name": "Does Nova run on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova has a native Windows x64 build for Windows 10 version 1809 or newer and Windows 11. It draws through Direct3D, runs PowerShell, Command Prompt, Git Bash or Nushell through ConPTY, and needs no WSL. It is a portable zip: unzip Nova.exe and run it. Nova does not run on Linux or Intel Macs."}}]
     }
   ]
 }
@@ -119,6 +119,7 @@ try {
       <li><a href="#faq">FAQ</a></li>
       <li><a href="warp-alternative/">vs Warp</a></li>
       <li class="menu-download"><a data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for macOS</a></li>
+      <li class="menu-download"><a data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Windows</a></li>
     </ul>
     <div class="nav-actions">
       <button type="button" class="icon-button" data-theme-toggle aria-label="Switch theme">
@@ -137,16 +138,19 @@ try {
 
   <section class="hero container">
     <a class="pill" href="https://github.com/victoragudo/nova-terminal/releases/latest"><span class="pill-dot" aria-hidden="true"></span><span data-version>Latest release on GitHub</span></a>
-    <h1>The native Mac terminal for your shell, files and AI agents.</h1>
-    <p class="lead">Nova is a free macOS terminal written in pure Rust and drawn on the GPU through Metal. It keeps every Claude Code and OpenCode session in view, with split panes, files, previews and Git one keystroke away. No account, no AI credits, no Electron.</p>
+    <h1>The native terminal for your shell, files and AI agents.</h1>
+    <p class="lead">Nova is a free terminal written in pure Rust and drawn on the GPU, through Metal on the Mac and Direct3D on Windows. It keeps every Claude Code and OpenCode session in view, with split panes, files, previews and Git one keystroke away. No account, no AI credits, no Electron.</p>
     <div class="actions">
       <a class="button button-primary button-lg" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         Download for macOS
       </a>
-      <a class="button button-ghost button-lg" href="https://github.com/victoragudo/nova-terminal/releases">All releases</a>
+      <a class="button button-ghost button-lg" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Download for Windows
+      </a>
     </div>
-    <p class="fine">Apple Silicon · macOS 13 or newer · about 12 MB · updates itself</p>
+    <p class="fine">Apple Silicon · macOS 13 or newer · Windows 10 and 11, 64-bit · updates itself</p>
     <img class="shot" src="assets/nova-banner.webp" width="1920" height="960" alt="Nova Terminal on a Mac, with a remote session open on a phone" fetchpriority="high">
   </section>
 
@@ -337,7 +341,7 @@ try {
     <div class="faq">
       <details>
         <summary>Is Nova Terminal free?</summary>
-        <p>Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer. There are no paid plans, no AI credits and no account to create. Download the DMG from GitHub, drag Nova to Applications and it keeps itself up to date with Sparkle.</p>
+        <p>Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer and for 64-bit Windows 10 and 11. There are no paid plans, no AI credits and no account to create. On a Mac, download the DMG, drag Nova to Applications and it keeps itself up to date with Sparkle. On Windows, unzip <code>Nova.exe</code> anywhere and run it; it updates itself too.</p>
       </details>
       <details>
         <summary>Is Nova a good alternative to Warp?</summary>
@@ -356,8 +360,8 @@ try {
         <p>Yes. Hold <kbd>⌘ ⇧ M</kbd> in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and "new line" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return.</p>
       </details>
       <details>
-        <summary>Does Nova run on Linux, Windows or Intel Macs?</summary>
-        <p>No. Nova is a native macOS app built on Metal and currently ships for Apple Silicon Macs running macOS 13 or newer.</p>
+        <summary>Does Nova run on Windows?</summary>
+        <p>Yes. Nova has a native Windows x64 build for Windows 10 version 1809 or newer and Windows 11. It draws through Direct3D, runs PowerShell, Command Prompt, Git Bash or Nushell through ConPTY, and needs no WSL. It is a portable zip: unzip <code>Nova.exe</code> and run it. In the terminal, Nova's shortcuts use <kbd>Ctrl ⇧</kbd> where the Mac uses <kbd>⌘</kbd>. Nova does not run on Linux or Intel Macs.</p>
       </details>
     </div>
   </section>
@@ -366,15 +370,19 @@ try {
     <div class="cta">
       <img src="assets/icon.png" width="96" height="96" loading="lazy" alt="Nova Terminal app icon">
       <h2>Try Nova today.</h2>
-      <p class="lead" style="font-size: 18px; max-width: 560px">Download the DMG, drag Nova to Applications, and it keeps itself up to date from then on.</p>
+      <p class="lead" style="font-size: 18px; max-width: 560px">On a Mac, download the DMG and drag Nova to Applications. On Windows, unzip <code>Nova.exe</code> and run it. Either way it keeps itself up to date from then on.</p>
       <div class="actions">
         <a class="button button-primary button-lg" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download latest DMG
+          Download for macOS
         </a>
-        <a class="button button-ghost button-lg" href="https://github.com/victoragudo/nova-terminal/releases">Release notes</a>
+        <a class="button button-ghost button-lg" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download for Windows
+        </a>
       </div>
-      <p class="fine mono">Apple Silicon · macOS 13+ · signed and notarized</p>
+      <p class="fine mono">Apple Silicon · macOS 13+ · signed and notarized<br>Windows 10 and 11 · 64-bit · portable zip with SHA-256</p>
+      <p class="fine"><a href="https://github.com/victoragudo/nova-terminal/releases">Release notes</a></p>
     </div>
   </section>
 

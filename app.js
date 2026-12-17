@@ -1,6 +1,7 @@
 const THEME_KEY = "nova-theme";
 const LATEST_RELEASE_API = "https://api.github.com/repos/victoragudo/nova-terminal/releases/latest";
 const DMG_PATTERN = /\.dmg$/i;
+const WINDOWS_ZIP_PATTERN = /-windows-x64\.zip$/i;
 const MOBILE_MENU_QUERY = "(max-width: 760px)";
 
 function storeTheme(theme) {
@@ -43,6 +44,12 @@ async function showLatestRelease() {
     if (dmg) {
       document.querySelectorAll("[data-download]").forEach((link) => {
         link.href = dmg.browser_download_url;
+      });
+    }
+    const windowsZip = (release.assets || []).find((asset) => WINDOWS_ZIP_PATTERN.test(asset.name));
+    if (windowsZip) {
+      document.querySelectorAll("[data-download-windows]").forEach((link) => {
+        link.href = windowsZip.browser_download_url;
       });
     }
     const version = document.querySelector("[data-version]");
