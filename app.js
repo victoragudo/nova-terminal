@@ -2,6 +2,7 @@ const THEME_KEY = "nova-theme";
 const LATEST_RELEASE_API = "https://api.github.com/repos/victoragudo/nova-terminal/releases/latest";
 const DMG_PATTERN = /\.dmg$/i;
 const WINDOWS_ZIP_PATTERN = /-windows-x64\.zip$/i;
+const WINDOWS_MSI_PATTERN = /-windows-x64\.msi$/i;
 const MOBILE_MENU_QUERY = "(max-width: 760px)";
 
 function storeTheme(theme) {
@@ -33,6 +34,13 @@ function setupThemeToggle() {
   });
 }
 
+function pointLinks(selector, asset) {
+  if (!asset) return;
+  document.querySelectorAll(selector).forEach((link) => {
+    link.href = asset.browser_download_url;
+  });
+}
+
 async function showLatestRelease() {
   try {
     const response = await fetch(LATEST_RELEASE_API, {
@@ -46,12 +54,11 @@ async function showLatestRelease() {
         link.href = dmg.browser_download_url;
       });
     }
-    const windowsZip = (release.assets || []).find((asset) => WINDOWS_ZIP_PATTERN.test(asset.name));
-    if (windowsZip) {
-      document.querySelectorAll("[data-download-windows]").forEach((link) => {
-        link.href = windowsZip.browser_download_url;
-      });
-    }
+    const assets = release.assets || [];
+    const windowsZip = assets.find((asset) => WINDOWS_ZIP_PATTERN.test(asset.name));
+    const windowsMsi = assets.find((asset) => WINDOWS_MSI_PATTERN.test(asset.name));
+    pointLinks("[data-download-windows]", windowsMsi || windowsZip);
+    pointLinks("[data-download-windows-zip]", windowsZip);
     const version = document.querySelector("[data-version]");
     if (version && release.tag_name) {
       version.textContent = `Latest: ${release.tag_name}`;
