@@ -1,5 +1,5 @@
 const THEME_KEY = "nova-theme";
-const LATEST_RELEASE_API = "https://api.github.com/repos/victoragudo/nova-terminal/releases/latest";
+const RELEASES_API = "https://api.github.com/repos/victoragudo/nova-terminal/releases?per_page=20";
 const DMG_PATTERN = /\.dmg$/i;
 const WINDOWS_ZIP_PATTERN = /-windows-x64\.zip$/i;
 const WINDOWS_MSI_PATTERN = /-windows-x64\.msi$/i;
@@ -43,21 +43,20 @@ function pointLinks(selector, asset) {
 
 async function showLatestRelease() {
   try {
-    const response = await fetch(LATEST_RELEASE_API, {
+    const response = await fetch(RELEASES_API, {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!response.ok) return;
-    const release = await response.json();
-    const dmg = (release.assets || []).find((asset) => DMG_PATTERN.test(asset.name));
-    if (dmg) {
-      document.querySelectorAll("[data-download]").forEach((link) => {
-        link.href = dmg.browser_download_url;
-      });
-    }
-    const assets = release.assets || [];
-    const windowsZip = assets.find((asset) => WINDOWS_ZIP_PATTERN.test(asset.name));
-    const windowsMsi = assets.find((asset) => WINDOWS_MSI_PATTERN.test(asset.name));
-    pointLinks("[data-download-windows]", windowsMsi || windowsZip);
+    const releases = (await response.json()).filter((release) => !release.draft && !release.prerelease);
+    const release = releases[0];
+    if (!release) return;
+    const newestAsset = (pattern) =>
+      releases
+        .flatMap((candidate) => candidate.assets || [])
+        .find((asset) => pattern.test(asset.name));
+    pointLinks("[data-download]", newestAsset(DMG_PATTERN));
+    const windowsZip = newestAsset(WINDOWS_ZIP_PATTERN);
+    pointLinks("[data-download-windows]", newestAsset(WINDOWS_MSI_PATTERN) || windowsZip);
     pointLinks("[data-download-windows-zip]", windowsZip);
     const version = document.querySelector("[data-version]");
     if (version && release.tag_name) {
