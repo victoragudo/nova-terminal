@@ -6,20 +6,20 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.25.0</title>
-      <sparkle:version>1.25.0</sparkle:version>
-      <sparkle:shortVersionString>1.25.0</sparkle:shortVersionString>
+      <title>Version 1.26.4</title>
+      <sparkle:version>1.26.4</sparkle:version>
+      <sparkle:shortVersionString>1.26.4</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Sun, 13 Dec 2026 16:22:28 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `226bdfa`.
+      <pubDate>Tue, 22 Dec 2026 22:04:40 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `aa1df28`.
 
-### Added
-- feat: rename remote tabs and require confirmation before closing (`226bdfa`)
+### Fixed
+- Fix the remote failing to download its tunnel image and show errors in a dialog (`891c983`)
 
 ### Changed
-- Document hold-to-quit and the remote changes on the README and website [skip ci] (`edff25d`)
+- Sign releases with the repository certificate and refuse unsigned builds (`aa1df28`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.25.0/Nova-v1.25.0.dmg" sparkle:edSignature="Q/6zS0953NXc1EmneTlwwDu1itymPP2aP7iKurBSjdght+1QERcfvW3JOXWITIujmd2oAVyBkD+a5QXnMuQwCw==" length="8897904" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.26.4/Nova-v1.26.4.dmg" sparkle:edSignature="JwLnVlZIBJgUTssCaFKAbbMnTZ7kDvELS6GAqd6SU64BfUsM3oS0E5OLKbpHBDYmTzplHypyqG+r8X0Y9mmLDw==" length="8619954" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
