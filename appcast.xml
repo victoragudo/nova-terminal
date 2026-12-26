@@ -6,20 +6,17 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.27.0</title>
-      <sparkle:version>1.27.0</sparkle:version>
-      <sparkle:shortVersionString>1.27.0</sparkle:shortVersionString>
+      <title>Version 1.27.1</title>
+      <sparkle:version>1.27.1</sparkle:version>
+      <sparkle:shortVersionString>1.27.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Sat, 26 Dec 2026 18:10:20 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `91dc1fc`.
-
-### Added
-- Add agent state frames to tabs and detect Codex sessions (`91dc1fc`)
+      <pubDate>Sat, 26 Dec 2026 18:12:58 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `42dba57`.
 
 ### Changed
-- Keep the shell prompt out of the wheel encoding test [skip ci] (`8a7007b`)
+- Show each agent's state on its pane in split tabs and grids (`42dba57`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.27.0/Nova-v1.27.0.dmg" sparkle:edSignature="Lsb9tGv6RU0kZjMoxI5HlKBjobGgHAgbM+X7sxcaK4MrQPFmug8ZOGh8+wjA61kH2B5q9ffGwVdSHlDLECQ5Dg==" length="8646156" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.27.1/Nova-v1.27.1.dmg" sparkle:edSignature="ldluf3k/jGI4jVJL85BSyNA1dQCgx2/BBIwRmYuw7wyaWqBUKA8bfFIWVI7J3p90vLyP7evpqUoXcNDYRn2WBQ==" length="8646226" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
