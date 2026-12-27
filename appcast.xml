@@ -6,17 +6,20 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.28.1</title>
-      <sparkle:version>1.28.1</sparkle:version>
-      <sparkle:shortVersionString>1.28.1</sparkle:shortVersionString>
+      <title>Version 1.29.0</title>
+      <sparkle:version>1.29.0</sparkle:version>
+      <sparkle:shortVersionString>1.29.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Sun, 27 Dec 2026 15:44:42 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `80a5acc`.
+      <pubDate>Sun, 27 Dec 2026 16:48:23 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `58e7e0e`.
+
+### Added
+- Add a redesigned iPhone remote with session swipes and direct input (`58e7e0e`)
 
 ### Changed
-- Point cargo builds and docs at the release Xcode (`80a5acc`)
+- Run the Windows release only by hand [skip ci] (`7e7338f`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.28.1/Nova-v1.28.1.dmg" sparkle:edSignature="2HTcF5m6TV7IQUEgbOFAzZhQluDPIsLrizJ5h5NAxkcwvq7Z/HYC5obDBCzR/JzDE397zaVStiJc9qfvb6YBBg==" length="8648343" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.29.0/Nova-v1.29.0.dmg" sparkle:edSignature="T79T4gIIhqXMcecAiwmfFXsfdR8zyivTeoKSidvndqR4Nc4wYJ3XWGs4XHd7iE5Ehukn+sOUJ3+fANphDzrqDQ==" length="8667876" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
