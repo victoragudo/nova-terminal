@@ -3,34 +3,86 @@ const RELEASES_API = "https://api.github.com/repos/victoragudo/nova-terminal/rel
 const DMG_PATTERN = /\.dmg$/i;
 const WINDOWS_ZIP_PATTERN = /-windows-x64\.zip$/i;
 const WINDOWS_MSI_PATTERN = /-windows-x64\.msi$/i;
-const MOBILE_MENU_QUERY = "(max-width: 760px)";
+const MENU_QUERY = "(max-width: 900px)";
+const LIGHT_THEMES = new Set([
+  "nova-light", "solar", "aurora", "pulsar", "nova-one-light", "nova-flat-light", "nova-paper",
+]);
+const root = document.documentElement;
+const prefersLight = window.matchMedia("(prefers-color-scheme: light)");
 
-function storeTheme(theme) {
+function currentTheme() {
+  return root.dataset.theme || (prefersLight.matches ? "nova-light" : "nova-dark");
+}
+
+/** Point every capture at the version taken in this theme, or in its light or dark family. */
+function showCaptures(theme) {
+  document.querySelectorAll("picture[data-shot]").forEach((picture) => {
+    const image = picture.querySelector("img");
+    const base = picture.dataset.shot;
+    const name = base.endsWith("themes/") ? theme : LIGHT_THEMES.has(theme) ? "-light" : "";
+    picture.querySelectorAll("source").forEach((source) => source.remove());
+    image.srcset = `${base}${name}-960.webp 960w, ${base}${name}.webp 1920w`;
+    image.src = `${base}${name}.webp`;
+  });
+}
+
+function markTheme(theme) {
+  document.querySelectorAll("input[name=theme]").forEach((input) => {
+    input.checked = input.value === theme;
+  });
+  const select = document.querySelector("[data-theme-select]");
+  if (select) select.value = theme;
+  const background = getComputedStyle(root).getPropertyValue("--bg").trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = background;
+  });
+}
+
+let wanted;
+
+function wearTheme(theme) {
+  wanted = theme;
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {}
+  // A view transition runs this later, when a newer choice may already be in place.
+  const change = () => {
+    root.dataset.theme = wanted;
+    showCaptures(wanted);
+    markTheme(wanted);
+  };
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !still) document.startViewTransition(change).ready.catch(() => {});
+  else change();
 }
 
-function currentTheme() {
-  const explicit = document.documentElement.dataset.theme;
-  if (explicit) return explicit;
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+function setupThemes() {
+  if (root.dataset.theme) showCaptures(root.dataset.theme);
+  markTheme(currentTheme());
+  document.addEventListener("change", (event) => {
+    if (event.target.matches("input[name=theme], [data-theme-select]")) wearTheme(event.target.value);
+  });
+  prefersLight.addEventListener("change", () => markTheme(currentTheme()));
 }
 
-function syncToggleLabel(button) {
-  const next = currentTheme() === "dark" ? "light" : "dark";
-  button.setAttribute("aria-label", `Switch to ${next} theme`);
-}
-
-function setupThemeToggle() {
-  const button = document.querySelector("[data-theme-toggle]");
-  if (!button) return;
-  syncToggleLabel(button);
-  button.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    storeTheme(next);
-    syncToggleLabel(button);
+function setupPaneLayouts() {
+  const layout = document.querySelector(".layout");
+  if (!layout) return;
+  const arrangements = {
+    grid: [[0, 0, 50, 50], [50, 0, 50, 50], [0, 50, 50, 50], [50, 50, 50, 50]],
+    columns: [[0, 0, 25, 100], [25, 0, 25, 100], [50, 0, 25, 100], [75, 0, 25, 100]],
+    rows: [[0, 0, 100, 25], [0, 25, 100, 25], [0, 50, 100, 25], [0, 75, 100, 25]],
+  };
+  const buttons = document.querySelectorAll("[data-arrange]");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      arrangements[button.dataset.arrange].forEach((box, index) => {
+        ["--x", "--y", "--w", "--h"].forEach((side, i) => {
+          layout.children[index].style.setProperty(side, `${box[i]}%`);
+        });
+      });
+    });
   });
 }
 
@@ -48,54 +100,53 @@ async function showLatestRelease() {
     });
     if (!response.ok) return;
     const releases = (await response.json()).filter((release) => !release.draft && !release.prerelease);
-    const release = releases[0];
-    if (!release) return;
-    const newestAsset = (pattern) =>
-      releases
-        .flatMap((candidate) => candidate.assets || [])
-        .find((asset) => pattern.test(asset.name));
-    pointLinks("[data-download]", newestAsset(DMG_PATTERN));
-    const windowsZip = newestAsset(WINDOWS_ZIP_PATTERN);
-    pointLinks("[data-download-windows]", newestAsset(WINDOWS_MSI_PATTERN) || windowsZip);
-    pointLinks("[data-download-windows-zip]", windowsZip);
-    const version = document.querySelector("[data-version]");
-    if (version && release.tag_name) {
-      version.textContent = `Latest: ${release.tag_name}`;
-      version.closest("a").href = release.html_url;
-    }
+    const newest = (pattern) => {
+      for (const release of releases) {
+        const asset = (release.assets || []).find((candidate) => pattern.test(candidate.name));
+        if (asset) return { ...asset, version: release.tag_name };
+      }
+    };
+    const mac = newest(DMG_PATTERN);
+    const zip = newest(WINDOWS_ZIP_PATTERN);
+    const windows = newest(WINDOWS_MSI_PATTERN) || zip;
+    pointLinks("[data-download]", mac);
+    pointLinks("[data-download-windows]", windows);
+    pointLinks("[data-download-windows-zip]", zip);
+    [["[data-version]", mac], ["[data-version-windows]", windows]].forEach(([selector, asset]) => {
+      const label = document.querySelector(selector);
+      if (label && asset) label.textContent = `Version ${asset.version.replace(/^v/, "")}. `;
+    });
   } catch {}
 }
 
 function setupMenu() {
-  const nav = document.querySelector(".nav");
+  const bar = document.querySelector(".top");
   const toggle = document.querySelector("[data-menu-toggle]");
-  if (!nav || !toggle) return;
+  if (!bar || !toggle) return;
 
   const setOpen = (open) => {
-    nav.toggleAttribute("data-open", open);
-    document.documentElement.toggleAttribute("data-menu-open", open);
+    bar.toggleAttribute("data-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
 
-  toggle.addEventListener("click", () => setOpen(!nav.hasAttribute("data-open")));
-  nav.querySelectorAll(".nav-links a").forEach((link) => {
+  toggle.addEventListener("click", () => setOpen(!bar.hasAttribute("data-open")));
+  bar.querySelectorAll(".links a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.hasAttribute("data-open")) {
+    if (event.key === "Escape" && bar.hasAttribute("data-open")) {
       setOpen(false);
       toggle.focus();
     }
   });
   document.addEventListener("click", (event) => {
-    if (nav.hasAttribute("data-open") && !nav.contains(event.target)) setOpen(false);
+    if (bar.hasAttribute("data-open") && !bar.contains(event.target)) setOpen(false);
   });
-  window.matchMedia(MOBILE_MENU_QUERY).addEventListener("change", (event) => {
-    if (!event.matches) setOpen(false);
-  });
+  window.matchMedia(MENU_QUERY).addEventListener("change", () => setOpen(false));
 }
 
-setupThemeToggle();
+setupThemes();
+setupPaneLayouts();
 setupMenu();
 showLatestRelease();

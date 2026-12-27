@@ -3,40 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Terminal: Native Mac and Windows Terminal for Claude Code and AI Agents</title>
-<meta name="description" content="Nova is a free, GPU-rendered terminal in Rust for macOS and Windows, and a Warp alternative built for Claude Code and OpenCode, with split panes, voice dictation, file tree, previews and Git.">
+<title>Nova Terminal: a free Mac and Windows terminal for agents</title>
+<meta name="description" content="Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.">
 <link rel="canonical" href="https://victoragudo.github.io/nova-terminal/">
-<meta name="theme-color" content="#07070d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
+<meta name="author" content="Víctor Agudo">
+<meta name="theme-color" content="#030208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edeaf6" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nova Terminal">
-<meta property="og:title" content="Nova Terminal: Native Mac and Windows Terminal for Claude Code and AI Agents">
-<meta property="og:description" content="GPU-rendered with Metal on the Mac and Direct3D on Windows. Split panes, voice dictation, files, previews, Git, your AI agents and remote access in one native window.">
+<meta property="og:title" content="The terminal that shows which agent needs you">
+<meta property="og:description" content="Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.">
 <meta property="og:url" content="https://victoragudo.github.io/nova-terminal/">
 <meta property="og:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
+<meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Nova Terminal on a Mac with a remote session open on a phone">
+<meta property="og:image:alt" content="Nova Terminal on a Mac, with a coding agent waiting for an answer, next to the same session on a phone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nova Terminal: Native Mac and Windows Terminal for AI Agents">
-<meta name="twitter:description" content="A free, native terminal for macOS and Windows written in Rust, with an Agents view for Claude Code and OpenCode.">
+<meta name="twitter:title" content="The terminal that shows which agent needs you">
+<meta name="twitter:description" content="Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.">
 <meta name="twitter:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 
 <script>
-try {
-  const saved = localStorage.getItem("nova-theme");
-  if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-} catch {}
+(() => {
+  const root = document.documentElement;
+  root.classList.add("js");
+  try {
+    const saved = localStorage.getItem("nova-theme");
+    const theme = { light: "nova-light", dark: "nova-dark" }[saved] || saved;
+    if (theme) root.dataset.theme = theme;
+  } catch {}
+})();
 </script>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk.woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<link rel="preload" as="image" href="assets/nova-banner.webp" fetchpriority="high">
 <script src="app.js" defer></script>
 
 <script type="application/ld+json">
@@ -48,14 +52,19 @@ try {
       "@id": "https://victoragudo.github.io/nova-terminal/#website",
       "name": "Nova Terminal",
       "url": "https://victoragudo.github.io/nova-terminal/",
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://victoragudo.github.io/nova-terminal/#author"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://victoragudo.github.io/nova-terminal/#author",
       "name": "Víctor Agudo",
       "url": "https://github.com/victoragudo",
-      "sameAs": ["https://github.com/victoragudo"]
+      "sameAs": [
+        "https://github.com/victoragudo"
+      ]
     },
     {
       "@type": "SoftwareApplication",
@@ -65,343 +74,370 @@ try {
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Terminal emulator",
       "operatingSystem": "macOS 13 or newer (Apple Silicon), Windows 10 version 1809 or newer and Windows 11 (x64)",
-      "description": "A free, GPU-rendered terminal for macOS and Windows written in Rust, with split panes, voice dictation, a file tree, previews, Git, an Agents view for Claude Code and OpenCode, and remote access from a phone.",
+      "description": "A free, native terminal for Mac and Windows written in Rust. It shows the state of every Claude Code, Codex and OpenCode session, with split panes, previews, Git, dictation and remote access from a phone.",
       "url": "https://victoragudo.github.io/nova-terminal/",
       "downloadUrl": "https://github.com/victoragudo/nova-terminal/releases/latest",
-      "installUrl": "https://github.com/victoragudo/nova-terminal/releases/latest",
       "releaseNotes": "https://github.com/victoragudo/nova-terminal/releases",
-      "fileSize": "12MB",
       "image": "https://victoragudo.github.io/nova-terminal/assets/og.jpg",
       "screenshot": [
-        "https://victoragudo.github.io/nova-terminal/assets/nova-banner.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/themes/nova-dark.webp",
         "https://victoragudo.github.io/nova-terminal/assets/nova-agents.webp",
-        "https://victoragudo.github.io/nova-terminal/assets/nova-remote.webp"
+        "https://victoragudo.github.io/nova-terminal/assets/nova-sessions.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/nova-preview.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/remote-claude.webp"
       ],
-      "featureList": [
-        "GPU rendering through Metal",
-        "Split panes",
-        "Free voice dictation for the shell and Claude Code",
-        "File tree that follows cd",
-        "Previews for code, images, SVG, PDF and archives",
-        "Built-in Git panel",
-        "Agents view for Claude Code and OpenCode",
-        "Claude Code session finder and resume",
-        "Remote access from a phone browser",
-        "Fifteen themes"
-      ],
-      "author": { "@id": "https://victoragudo.github.io/nova-terminal/#author" },
-      "sameAs": ["https://github.com/victoragudo/nova-terminal"],
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://victoragudo.github.io/nova-terminal/#author"
+      }
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://victoragudo.github.io/nova-terminal/#faq",
-      "mainEntity": [{"@type": "Question", "name": "Is Nova Terminal free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer and for 64-bit Windows 10 and 11. There are no paid plans, no AI credits and no account to create. On a Mac, download the DMG, drag Nova to Applications and it keeps itself up to date with Sparkle. On Windows, run the installer, or unzip the portable Nova.exe; it updates itself too."}}, {"@type": "Question", "name": "Is Nova a good alternative to Warp?", "acceptedAnswer": {"@type": "Answer", "text": "Nova suits developers who want a modern, GPU-rendered Mac terminal without an account or a built-in AI plan. Instead of its own agent, Nova works with the agents you already run, like Claude Code and OpenCode, and adds a file tree, previews, Git and remote access."}}, {"@type": "Question", "name": "What is the best terminal for Claude Code on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "A good terminal for Claude Code renders fast output smoothly, supports Shift+Enter for new lines and makes it easy to juggle several sessions. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place."}}, {"@type": "Question", "name": "Does Nova work with my existing zsh or bash setup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings."}}, {"@type": "Question", "name": "Can I talk to Claude Code instead of typing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hold Cmd+Shift+M in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and \"new line\" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return."}}, {"@type": "Question", "name": "Does Nova run on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nova has a native Windows x64 build for Windows 10 version 1809 or newer and Windows 11. It draws through Direct3D, runs PowerShell, Command Prompt, Git Bash or Nushell through ConPTY, and needs no WSL. Install it with the MSI installer, or use the portable zip. Nova does not run on Linux or Intel Macs."}}]
+      "@type": "WebPage",
+      "@id": "https://victoragudo.github.io/nova-terminal/#page",
+      "url": "https://victoragudo.github.io/nova-terminal/",
+      "name": "Nova Terminal: a free Mac and Windows terminal for agents",
+      "description": "Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-27",
+      "isPartOf": {
+        "@id": "https://victoragudo.github.io/nova-terminal/#website"
+      },
+      "about": {
+        "@id": "https://victoragudo.github.io/nova-terminal/#app"
+      },
+      "author": {
+        "@id": "https://victoragudo.github.io/nova-terminal/#author"
+      },
+      "primaryImageOfPage": "https://victoragudo.github.io/nova-terminal/assets/og.jpg"
     }
   ]
 }
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <nav class="nav container" aria-label="Main">
-    <a class="brand" href="./">
-      <img src="assets/icon.png" alt="" width="32" height="32">
-      Nova Terminal
-    </a>
-    <ul class="nav-links" id="site-menu">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#agents">Agents</a></li>
-      <li><a href="#remote">Remote</a></li>
-      <li><a href="#performance">Performance</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="warp-alternative/">vs Warp</a></li>
-      <li class="menu-download"><a data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for macOS</a></li>
-      <li class="menu-download"><a data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Windows</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button type="button" class="icon-button" data-theme-toggle aria-label="Switch theme">
-        <svg class="icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="icon-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <a class="button button-primary" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download</a>
-      <button type="button" class="icon-button menu-toggle" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
-        <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
+<header class="top wrap">
+  <a class="brand" href="./" translate="no">
+    <img src="assets/icon.png" width="32" height="32" alt="">
+    Nova Terminal
+  </a>
+  <button class="menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
+  <nav class="links" id="site-menu" aria-label="Main">
+    <a href="#agents">Agents</a>
+    <a href="#remote">Remote</a>
+    <a href="claude-code-terminal/">For Claude Code</a>
+    <a href="warp-alternative/">Compare with Warp</a>
+    <a class="button main" href="#download">Download</a>
   </nav>
 </header>
 
 <main id="main">
 
-  <section class="hero container">
-    <a class="pill" href="https://github.com/victoragudo/nova-terminal/releases/latest"><span class="pill-dot" aria-hidden="true"></span><span data-version>Latest release on GitHub</span></a>
-    <h1>The native terminal for your shell, files and AI agents.</h1>
-    <p class="lead">Nova is a free terminal written in pure Rust and drawn on the GPU, through Metal on the Mac and Direct3D on Windows. It keeps every Claude Code and OpenCode session in view, with split panes, files, previews and Git one keystroke away. No account, no AI credits, no Electron.</p>
-    <div class="actions">
-      <a class="button button-primary button-lg" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        Download for macOS
-      </a>
-      <a class="button button-ghost button-lg" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        Download for Windows
-      </a>
-    </div>
-    <p class="fine">Apple Silicon · macOS 13 or newer · Windows 10 and 11, 64-bit · updates itself</p>
-    <img class="shot" src="assets/nova-banner.webp" width="1920" height="960" alt="Nova Terminal on a Mac, with a remote session open on a phone" fetchpriority="high">
-  </section>
-
-  <section class="band" aria-label="At a glance">
-    <div class="glance container">
-      <div><h3>GPU rendered</h3><p>GPUI on Metal, the UI framework behind Zed.</p></div>
-      <div><h3>Pure Rust</h3><p>alacritty_terminal at the core, no web stack.</p></div>
-      <div><h3>15 themes</h3><p>Ten over a living nebula, five on a still backdrop.</p></div>
-      <div><h3>Signed and notarized</h3><p>Sparkle keeps it up to date.</p></div>
-    </div>
-  </section>
-
-  <section id="features" class="section container">
-    <p class="eyebrow">Features</p>
-    <h2 class="section-title">Everything around the shell, without leaving the window.</h2>
-    <p class="section-lead">Files, previews, Git and split panes live next to the terminal, so a quick look never turns into a context switch.</p>
-    <ul class="cards">
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
-        <h3>A real terminal</h3>
-        <p>Each tab runs its own login shell with your profile. Truecolor, scrollback, search, and links that work in TUIs even when they wrap.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M12 12h9"/></svg></div>
-        <h3>Split panes</h3>
-        <p>One click in the header adds a column or a row, splits the pane, lays everything out in a grid or evens out the sizes. Drag a tab onto the terminal to join it and name each pane.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-        <h3>File tree that follows you</h3>
-        <p>The sidebar re-roots when you cd. Create, rename, copy, move and delete files, with back and forward history like a browser.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3>Instant previews</h3>
-        <p>Syntax-highlighted code, images, SVG, PDF, zip listings and hex dumps, built off the main thread. One click opens Quick Look.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></div>
-        <h3>Git built in</h3>
-        <p>Branch and status badges in the tree, plus a small panel with line counts, commit, pull and push.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
-        <h3>Command palette</h3>
-        <p>Cmd+K searches every command, open tab, Claude session and theme. Type <code>sessions:</code> or <code>tabs:</code> to narrow it down.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-        <h3>Voice dictation</h3>
-        <p>Hold <kbd>⌘ ⇧ M</kbd> and talk. The shell gets one plain line, Claude Code gets punctuated prose. Pick any microphone. Free, no API key, nothing to set up, and it never runs on its own.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
-        <h3>Click any path</h3>
-        <p><kbd>⌘</kbd>-click links and file paths, relative ones included, resolved from the pane's own folder. Spaces and accents work too.</p>
-      </li>
-      <li class="card">
-        <div class="card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/><path d="M18 14v6M15.5 17.5 18 20l2.5-2.5"/></svg></div>
-        <h3>Deep scrollback</h3>
-        <p>50,000 lines per pane, so long agent runs and build logs are still there when you scroll back, on the Mac or from your phone.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="panes" class="container" style="padding-bottom: 96px">
-    <div class="split split-reverse">
-      <img class="shot split-media" src="assets/nova-panes.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Nova with three panes on top and a full-width pane below, the pane icons in the terminal header">
-      <div class="split-text">
-        <p class="eyebrow">Panes · one click</p>
-        <h2 class="section-title">Build the layout from the header.</h2>
-        <p class="section-lead">The icons at the right of the terminal header add a column or a row, split the pane you are in, and tidy everything up.</p>
-        <ul class="bullets">
-          <li><span class="dot" style="background: var(--accent)" aria-hidden="true"></span><span><strong>Add column, add row.</strong> <span>A new shell spanning the full height or width, with <kbd>⌘ ⌥ D</kbd> and <kbd>⌘ ⌥ ⇧ D</kbd>.</span></span></li>
-          <li><span class="dot" style="background: var(--green)" aria-hidden="true"></span><span><strong>Grid, side by side, stacked.</strong> <span>Lay every pane out in a grid, one row or one column, or split each row and column evenly. A thin frame marks the focused pane.</span></span></li>
-          <li><span class="dot" style="background: var(--amber)" aria-hidden="true"></span><span><strong>Name and drag.</strong> <span>Label each pane, drag tabs in and panes around. Layouts come back on relaunch.</span></span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="agents" class="container" style="padding-bottom: 96px">
-    <div class="split">
-      <div class="split-text">
-        <p class="eyebrow">Agents · Cmd+Shift+A</p>
-        <h2 class="section-title">Every coding agent on your Mac, in one view.</h2>
-        <p class="section-lead">Nova finds every Claude Code and OpenCode session running, subagents and profiles included. Nothing to set up.</p>
-        <ul class="bullets">
-          <li><span class="dot" style="background: var(--amber)" aria-hidden="true"></span><span><strong>Needs you, Working, Idle.</strong> <span>See at a glance which agent is waiting on an answer.</span></span></li>
-          <li><span class="dot" style="background: var(--accent)" aria-hidden="true"></span><span><strong>Approve or interrupt.</strong> <span>Permission prompts show up right in the panel.</span></span></li>
-          <li><span class="dot" style="background: var(--green)" aria-hidden="true"></span><span><strong>Session finder.</strong> <span>Search, rename and resume any past Claude session with Cmd+Shift+O.</span></span></li>
-        </ul>
-      </div>
-      <img class="shot split-media" src="assets/nova-agents.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Nova Agents view listing three Claude Code sessions">
-    </div>
-  </section>
-
-  <section id="remote" class="band">
-    <div class="container section split split-reverse">
-      <div class="split-phone">
-        <img class="shot" src="assets/nova-remote.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Nova Remote showing a live terminal on a phone">
-      </div>
-      <div class="split-wide split-text">
-        <p class="eyebrow">Remote</p>
-        <h2 class="section-title">Your live tabs, from any browser.</h2>
-        <p class="section-lead">Open your real Nova windows on a phone, a tablet or another computer. Watch output stream in and type back.</p>
-        <ul class="tiles">
-          <li class="tile"><strong>Big keys on phones</strong><p>Enter, Ctrl-C, Esc, Tab and arrows.</p></li>
-          <li class="tile"><strong>Tabs and uploads</strong><p>Switch, open or close tabs, send files and scroll the full history.</p></li>
-          <li class="tile"><strong>Tunnel or LAN</strong><p>Cloudflare Tunnel by default, LAN or VPN if you prefer. Off until you turn it on.</p></li>
-          <li class="tile"><strong>Resume sessions</strong><p>Open any Claude session straight from your phone.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="performance" class="section container">
-    <p class="eyebrow">Performance</p>
-    <h2 class="section-title" style="margin-bottom: 48px">Pretty, and still never in the way.</h2>
-    <ol class="numbered">
-      <li><div><h3>Paint never waits for the shell</h3><p>Each frame copies the visible screen and releases the lock straight away.</p></div></li>
-      <li><div><h3>Animation stays isolated</h3><p>The nebula has its own small view; the rest of the UI is cached and redraws only on real changes.</p></div></li>
-      <li><div><h3>Nebula on a Metal compute shader</h3><p>Half resolution at about 30 fps, 60 only while a shooting star crosses.</p></div></li>
-      <li><div><h3>Sleeps when you look away</h3><p>All animation stops while the window is inactive.</p></div></li>
-      <li><div><h3>Slow work off the main thread</h3><p>Git status, previews and folder lookups run in the background.</p></div></li>
-      <li><div><h3>About 12 MB</h3><p>Thin LTO and stripped, with fonts and images inside.</p></div></li>
-    </ol>
-  </section>
-
-  <section class="container" aria-labelledby="themes-title" style="padding-bottom: 112px">
-    <div class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Looks</p>
-          <h2 id="themes-title" class="section-title">Fifteen themes, animated or still.</h2>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>The terminal that shows which agent needs you</h1>
+      <div class="hero-side">
+        <p class="lead">Nova is a free, native terminal for Mac and Windows. Run Claude Code and other agents side by side, and see at a glance who is working and who is waiting for your answer.</p>
+        <div class="actions">
+          <a class="button main" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Mac</a>
+          <a class="button" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Windows</a>
         </div>
-        <p>Ten over a living nebula: Nova Dark, Nova Light, Enana Blanca, Kilonova, Andromeda, Solar, Aurora, Púlsar, NovaOne and NovaOne Light. Five on a still backdrop that never redraws: Nova Flat, Nova Flat Light, Nova Ember, Nova Paper and Nova Cobalt. JetBrains Mono and Space Grotesk ship inside the app.</p>
       </div>
-      <img class="shot" src="assets/nova-themes.webp" width="1080" height="675" loading="lazy" decoding="async" alt="Nova Terminal cycling through its themes, starting with NovaOne">
     </div>
+      <picture class="shot" data-shot="assets/themes/">
+        <source media="(prefers-color-scheme: light)" srcset="assets/themes/nova-light-960.webp 960w, assets/themes/nova-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+        <img src="assets/themes/nova-dark.webp" srcset="assets/themes/nova-dark-960.webp 960w, assets/themes/nova-dark.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="Nova with Claude Code waiting for permission in one pane, and tests and a server running in two others" fetchpriority="high">
+      </picture>
+    <fieldset class="themes">
+      <legend>That is the real app, with demo projects. It has fifteen themes: pick one and this page wears it too.</legend>
+      <div>
+          <label><input type="radio" name="theme" value="nova-dark"><i style="--a: #030208; --b: #b47cff"></i><span translate="no">Nova Dark</span></label>
+          <label><input type="radio" name="theme" value="nova-light"><i style="--a: #edeaf6; --b: #7c3aed"></i><span translate="no">Nova Light</span></label>
+          <label><input type="radio" name="theme" value="enana-blanca"><i style="--a: #030710; --b: #9db4ff"></i><span translate="no">Enana Blanca</span></label>
+          <label><input type="radio" name="theme" value="kilonova"><i style="--a: #0a0405; --b: #ff8a4d"></i><span translate="no">Kilonova</span></label>
+          <label><input type="radio" name="theme" value="andromeda"><i style="--a: #03040e; --b: #9f8fff"></i><span translate="no">Andromeda</span></label>
+          <label><input type="radio" name="theme" value="solar"><i style="--a: #f2ecdf; --b: #79501e"></i><span translate="no">Solar</span></label>
+          <label><input type="radio" name="theme" value="aurora"><i style="--a: #eff5f0; --b: #4356c9"></i><span translate="no">Aurora</span></label>
+          <label><input type="radio" name="theme" value="pulsar"><i style="--a: #fafafb; --b: #2858ba"></i><span translate="no">Púlsar</span></label>
+          <label><input type="radio" name="theme" value="nova-one"><i style="--a: #1e2127; --b: #61afef"></i><span translate="no">NovaOne</span></label>
+          <label><input type="radio" name="theme" value="nova-one-light"><i style="--a: #eaeaeb; --b: #344eb2"></i><span translate="no">NovaOne Light</span></label>
+          <label><input type="radio" name="theme" value="nova-flat"><i style="--a: #17171b; --b: #b47cff"></i><span translate="no">Nova Flat</span></label>
+          <label><input type="radio" name="theme" value="nova-flat-light"><i style="--a: #f4f4f6; --b: #7c3aed"></i><span translate="no">Nova Flat Light</span></label>
+          <label><input type="radio" name="theme" value="nova-ember"><i style="--a: #181614; --b: #ffbd83"></i><span translate="no">Nova Ember</span></label>
+          <label><input type="radio" name="theme" value="nova-paper"><i style="--a: #f8f4eb; --b: #894815"></i><span translate="no">Nova Paper</span></label>
+          <label><input type="radio" name="theme" value="nova-cobalt"><i style="--a: #193549; --b: #ffe170"></i><span translate="no">Nova Cobalt</span></label>
+      </div>
+    </fieldset>
   </section>
 
-  <section id="stack" class="band">
-    <div class="container section">
-      <p class="eyebrow">Tech stack</p>
-      <h2 class="section-title">Native from the PTY to the pixel.</h2>
-      <p class="section-lead">Two crates with a strict line between them: <code>nova-engine</code> owns the terminal and hands the UI owned data, <code>nova</code> is the app.</p>
-      <dl class="stack">
-        <div><dt>Language</dt><dd>Rust (stable)</dd></div>
-        <div><dt>UI</dt><dd><a href="https://github.com/zed-industries/zed">GPUI</a> on Metal</dd></div>
-        <div><dt>Terminal core</dt><dd><a href="https://crates.io/crates/alacritty_terminal">alacritty_terminal</a></dd></div>
-        <div><dt>Background</dt><dd>Metal compute kernel</dd></div>
-        <div><dt>Previews</dt><dd>syntect, resvg, CoreGraphics</dd></div>
-        <div><dt>Updates</dt><dd><a href="https://sparkle-project.org">Sparkle</a></dd></div>
-        <div><dt>Remote</dt><dd>Built-in server, Cloudflare Tunnel</dd></div>
-        <div><dt>Fonts</dt><dd>JetBrains Mono, Space Grotesk</dd></div>
+  <section class="section wrap" aria-labelledby="states-title">
+    <div class="intro">
+      <h2 id="states-title">Read the row of tabs like a set of lights</h2>
+      <p class="lead">With five agents open, the slow part is checking each one. On the Mac, Nova frames every tab, and every pane in a split, with the state of its agent.</p>
+    </div>
+      <dl class="states">
+        <div class="is-needs"><dt>Needs you</dt><dd>It asked for permission or has a question. Nothing moves until you answer.</dd></div>
+        <div class="is-working"><dt>Working</dt><dd>It is reading, editing or running something. Leave it alone.</dd></div>
+        <div class="is-done"><dt>Finished</dt><dd>It is done and you have not looked yet. The frame goes once you open it.</dd></div>
+        <div class="is-idle"><dt>Idle</dt><dd>Nothing pending. Ready for the next prompt.</dd></div>
       </dl>
+  </section>
+
+  <section class="section wrap beside" id="agents" aria-labelledby="agents-title">
+    <div class="copy">
+      <h2 id="agents-title">Answer them all from one place</h2>
+      <p><kbd>⌘&nbsp;⇧&nbsp;A</kbd> opens the Agents view: every agent running on your computer, with its branch, running time, context used and latest steps.</p>
+      <p>When one is waiting, its question is right there. Approve it, interrupt it, or jump to its tab.</p>
+      <p>There is nothing to configure. Subagents and several Claude Code accounts are included.</p>
     </div>
+      <picture class="shot" data-shot="assets/nova-agents">
+        <source media="(prefers-color-scheme: light)" srcset="assets/nova-agents-light-960.webp 960w, assets/nova-agents-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 900px) 92vw, 820px">
+        <img src="assets/nova-agents.webp" srcset="assets/nova-agents-960.webp 960w, assets/nova-agents.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 900px) 92vw, 820px" width="1920" height="1200" alt="The Agents view with four agents: one needs an answer, two are working and one is idle" loading="lazy" decoding="async">
+      </picture>
   </section>
 
-  <section class="container" aria-labelledby="keys-title" style="padding-top: 112px">
-    <h2 id="keys-title" class="keys-title">Keys worth learning first</h2>
-    <ul class="keys">
-      <li><span>Command palette</span><kbd>⌘ K</kbd></li>
-      <li><span>Split right</span><kbd>⌘ D</kbd></li>
-      <li><span>Add column</span><kbd>⌘ ⌥ D</kbd></li>
-      <li><span>Equalize panes</span><kbd>⌘ ⌥ =</kbd></li>
-      <li><span>Dictation</span><kbd>⌘ ⇧ M</kbd></li>
-      <li><span>Agents</span><kbd>⌘ ⇧ A</kbd></li>
-      <li><span>Claude sessions</span><kbd>⌘ ⇧ O</kbd></li>
-      <li><span>Hold to quit</span><kbd>⌘ Q</kbd></li>
-    </ul>
-  </section>
-
-  <section id="compare" class="container" aria-labelledby="compare-title" style="padding-top: 112px">
-    <p class="eyebrow">Compare</p>
-    <h2 id="compare-title" class="section-title">Coming from another terminal?</h2>
-    <p class="section-lead">See how Nova lines up against the terminal you use today, and what changes when you switch.</p>
-    <ul class="links-grid">
-      <li><a href="warp-alternative/"><strong>Nova vs Warp</strong><span>A free Warp alternative for Mac with no account and no AI credits.</span></a></li>
-      <li><a href="claude-code-terminal/"><strong>Terminal for Claude Code</strong><span>Watch, approve and resume every Claude Code session from one window.</span></a></li>
-    </ul>
-  </section>
-
-  <section id="faq" class="container" aria-labelledby="faq-title" style="padding-top: 112px">
-    <p class="eyebrow">FAQ</p>
-    <h2 id="faq-title" class="section-title">Questions people ask before switching.</h2>
-    <div class="faq">
-      <details>
-        <summary>Is Nova Terminal free?</summary>
-        <p>Yes. Nova is a free download for Apple Silicon Macs running macOS 13 or newer and for 64-bit Windows 10 and 11. There are no paid plans, no AI credits and no account to create. On a Mac, download the DMG, drag Nova to Applications and it keeps itself up to date with Sparkle. On Windows, run the installer, or unzip the portable <code>Nova.exe</code>; it updates itself too.</p>
-      </details>
-      <details>
-        <summary>Is Nova a good alternative to Warp?</summary>
-        <p>Nova suits developers who want a modern, GPU-rendered Mac terminal without an account or a built-in AI plan. Instead of its own agent, Nova works with the agents you already run, like Claude Code and OpenCode, and adds a file tree, previews, Git and remote access.</p>
-      </details>
-      <details>
-        <summary>What is the best terminal for Claude Code on Mac?</summary>
-        <p>A good terminal for Claude Code renders fast output smoothly, supports Shift+Enter for new lines and makes it easy to juggle several sessions. Nova does all three and adds an Agents view that lists every Claude Code session, shows which one needs you and lets you approve prompts in place.</p>
-      </details>
-      <details>
-        <summary>Does Nova work with my existing zsh or bash setup?</summary>
-        <p>Yes. Every tab starts your shell as a login shell, so it loads the same profile as Terminal.app: your aliases, prompt, PATH and plugins carry over with nothing to migrate. You can pick a different shell in Settings.</p>
-      </details>
-      <details>
-        <summary>Can I talk to Claude Code instead of typing?</summary>
-        <p>Yes. Hold <kbd>⌘ ⇧ M</kbd> in any pane and speak. Nova uses Apple's speech engine, so it is free and needs no API key. In Claude Code or OpenCode you get punctuated prose and "new line" breaks the line; in the shell you get one plain line. The text is inserted, never sent, until you press Return.</p>
-      </details>
-      <details>
-        <summary>Does Nova run on Windows?</summary>
-        <p>Yes. Nova has a native Windows x64 build for Windows 10 version 1809 or newer and Windows 11. It draws through Direct3D, runs PowerShell, Command Prompt, Git Bash or Nushell through ConPTY, and needs no WSL. Install it with the MSI installer, or use the portable zip. In the terminal, Nova's shortcuts use <kbd>Ctrl ⇧</kbd> where the Mac uses <kbd>⌘</kbd>. Nova does not run on Linux or Intel Macs.</p>
-      </details>
+  <section class="section wrap beside flip" aria-labelledby="sessions-title">
+    <div class="copy">
+      <h2 id="sessions-title">Find the conversation from last Tuesday</h2>
+      <p><kbd>⌘&nbsp;⇧&nbsp;O</kbd> searches the full text of every Claude Code session you have had, across all your accounts.</p>
+      <p>Open one and it resumes in a new tab, in the folder where it began. You can also fork it, rename it, read it from start to end, or move it to the Trash.</p>
+      <p><a href="claude-code-terminal/">More about using Nova with Claude Code</a></p>
     </div>
+      <picture class="shot" data-shot="assets/nova-sessions">
+        <source media="(prefers-color-scheme: light)" srcset="assets/nova-sessions-light-960.webp 960w, assets/nova-sessions-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 900px) 92vw, 820px">
+        <img src="assets/nova-sessions.webp" srcset="assets/nova-sessions-960.webp 960w, assets/nova-sessions.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 900px) 92vw, 820px" width="1920" height="1200" alt="The session finder listing Claude Code conversations, with the details of the selected one" loading="lazy" decoding="async">
+      </picture>
   </section>
 
-  <section id="download" class="container" style="padding-block: 72px 112px">
-    <div class="cta">
-      <img src="assets/icon.png" width="96" height="96" loading="lazy" alt="Nova Terminal app icon">
-      <h2>Try Nova today.</h2>
-      <p class="lead" style="font-size: 18px; max-width: 560px">On a Mac, download the DMG and drag Nova to Applications. On Windows, run the installer. Either way it keeps itself up to date from then on.</p>
-      <div class="actions">
-        <a class="button button-primary button-lg" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download for macOS
-        </a>
-        <a class="button button-ghost button-lg" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download for Windows
-        </a>
+  <section class="section remote" id="remote" aria-labelledby="remote-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="remote-title">Leave the desk, keep the session</h2>
+        <p class="lead">Nova Remote opens your live sessions in the browser of your phone. Nothing to install there, and it stays off until you turn it on.</p>
       </div>
-      <p class="fine mono">Apple Silicon · macOS 13+ · signed and notarized<br>Windows 10 and 11 · 64-bit · installer, or <a data-download-windows-zip href="https://github.com/victoragudo/nova-terminal/releases/latest">portable zip</a> · SHA-256</p>
-      <p class="fine"><a href="https://github.com/victoragudo/nova-terminal/releases">Release notes</a></p>
+      <div class="phones">
+        <figure>
+          <img src="assets/remote-claude.webp" width="786" height="1520" alt="Claude Code on a phone, asking for permission to run the tests" loading="lazy" decoding="async">
+          <figcaption>Same colors, same cursor. Answer an agent from the quick replies.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/remote-swipe.webp" width="786" height="1520" alt="Swiping between sessions on a phone, with the header naming the next one" loading="lazy" decoding="async">
+          <figcaption>Swipe sideways to change session. The header names where you will land.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/remote-sheet.webp" width="786" height="1520" alt="The list of sessions on a phone, with the state of each agent" loading="lazy" decoding="async">
+          <figcaption>Or pick from the list, which shows the state of every agent.</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div><dt>Made for typing</dt><dd>Agents get your keyboard’s corrections and suggestions, shells get exactly what you type. Direct input sends every key at once, for vim or a password.</dd></div>
+        <div><dt>Drafts that stay put</dt><dd>Each session keeps its own draft, scroll position and attachments. Several lines for a shell are shown for review before they run.</dd></div>
+        <div><dt>Honest about the connection</dt><dd>If it drops, the page says so and keeps your draft. Nothing is ever sent twice on its own.</dd></div>
+        <div><dt>The whole history</dt><dd>Scroll back through up to 50,000 lines, or resume an old Claude session from the sofa.</dd></div>
+        <div><dt>Send files too</dt><dd>Attach photos and documents of up to 32 MB from the phone, straight into the session.</dd></div>
+        <div><dt>Your choice of route</dt><dd>A Cloudflare tunnel, which needs Docker on the Mac, or directly over your own network or VPN. Access needs a private token.</dd></div>
+      </dl>
+      <p class="note" style="margin-top: 32px">This is the Mac version. Remote on Windows still has the earlier design.</p>
+    </div>
+  </section>
+
+  <section class="section wrap arrange" aria-labelledby="panes-title">
+    <div class="copy">
+      <h2 id="panes-title">Split it, then tidy it in one click</h2>
+      <p>Add a column or a row, line the panes up, or give them all the same size. Every action has a shortcut and an icon above the terminal.</p>
+      <p>Drag a tab onto the terminal to join it, drag a pane by its label to move it, and name each one. Your layouts come back when you reopen Nova.</p>
+    </div>
+    <div>
+      <div class="arrange-tools" role="group" aria-label="Try an arrangement">
+        <button type="button" data-arrange="grid" aria-pressed="true"><i style="--i: url(assets/icons/grid.svg)"></i>Grid</button>
+        <button type="button" data-arrange="columns" aria-pressed="false"><i style="--i: url(assets/icons/arrange-columns.svg)"></i>Side by side</button>
+        <button type="button" data-arrange="rows" aria-pressed="false"><i style="--i: url(assets/icons/arrange-rows.svg)"></i>Stacked</button>
+      </div>
+      <div class="layout" role="img" aria-label="Diagram of four panes: claude, tests, server and logs">
+        <span style="--x: 0%; --y: 0%; --w: 50%; --h: 50%">claude</span>
+        <span style="--x: 50%; --y: 0%; --w: 50%; --h: 50%">tests</span>
+        <span style="--x: 0%; --y: 50%; --w: 50%; --h: 50%">server</span>
+        <span style="--x: 50%; --y: 50%; --w: 50%; --h: 50%">logs</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="files-title">
+    <div class="intro">
+      <h2 id="files-title">See what the agent changed without leaving the window</h2>
+      <p class="lead">The file tree follows you when you <code>cd</code>. Click a file to preview it, check its Git status, then commit and push from the same sidebar.</p>
+    </div>
+    <figure>
+      <picture class="shot" data-shot="assets/nova-preview">
+        <source media="(prefers-color-scheme: light)" srcset="assets/nova-preview-light-960.webp 960w, assets/nova-preview-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+        <img src="assets/nova-preview.webp" srcset="assets/nova-preview-960.webp 960w, assets/nova-preview.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="A Git diff in the terminal, the file tree on the left and a Rust file previewed on the right" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Previews cover code, images, SVG, PDF, zip archives and raw bytes. Hold <kbd>⌘</kbd> and click any path in the terminal to open it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap" aria-labelledby="voice-title">
+    <div class="intro">
+      <h2 id="voice-title">Say it, and Nova writes it the right way</h2>
+      <p class="lead">Hold <kbd>⌘&nbsp;⇧&nbsp;M</kbd> and talk. Nova knows whether the pane is a shell or an agent and writes accordingly. It uses the speech engine of your system, so there is no key and nothing to pay.</p>
+    </div>
+    <div class="said">
+      <div>
+        <h3>In the shell, one plain line</h3>
+        <blockquote>“Add voice dictation to the active pane.”</blockquote>
+        <pre>git commit -m "add voice dictation to the active pane</pre>
+      </div>
+      <div>
+        <h3>In an agent, prose with paragraphs</h3>
+        <blockquote>“Check the logs new paragraph then fix it”</blockquote>
+        <pre>Check the logs
+
+Then fix it</pre>
+      </div>
+    </div>
+    <p class="note" style="margin-top: 18px">The text waits for you to press Return, unless you choose otherwise in Settings. <kbd>⌘&nbsp;Z</kbd> takes it back.</p>
+  </section>
+
+  <section class="section wrap" id="performance" aria-labelledby="engine-title">
+    <div class="intro">
+      <h2 id="engine-title">A native app, not a web page in a window</h2>
+      <p class="lead">Nova is written in Rust. It draws on the GPU with <a href="https://github.com/zed-industries/zed">GPUI</a>, the framework behind the Zed editor, and its terminal core is <a href="https://crates.io/crates/alacritty_terminal">alacritty_terminal</a>.</p>
+    </div>
+    <div class="engine">
+      <p><strong>Drawing never waits for the shell.</strong> Each frame copies the visible screen and releases it at once, so a flood of output does not freeze the window.</p>
+      <p><strong>The background lives on its own.</strong> The nebula runs on the graphics chip at half resolution and about 30 frames a second. The rest of the window redraws only when something changes.</p>
+      <p><strong>It rests when you look away.</strong> Every animation stops while the window is inactive. Five of the themes have no animation at all.</p>
+      <p><strong>It is small.</strong> The Mac download is under 10 MB, fonts and images included. There is no Electron and no browser engine inside.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="windows" aria-labelledby="systems-title">
+    <div class="intro">
+      <h2 id="systems-title">What is the same on Windows, and what is not yet</h2>
+      <p class="lead">Both are native builds. New features reach the Mac first.</p>
+    </div>
+    <table class="stack">
+      <thead><tr><th scope="col"><span class="soft">Feature</span></th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Draws with</th><td data-l="Mac">Metal</td><td data-l="Windows">Direct3D 11</td></tr>
+        <tr><th scope="row">Shells</th><td data-l="Mac">Your login shell</td><td data-l="Windows">PowerShell, Command Prompt, Git Bash or Nushell, with no WSL needed</td></tr>
+        <tr><th scope="row">Agents view</th><td data-l="Mac">Claude Code, OpenCode and Codex</td><td data-l="Windows">Claude Code and OpenCode</td></tr>
+        <tr><th scope="row">State frames on tabs</th><td data-l="Mac">Yes</td><td data-l="Windows">Not yet</td></tr>
+        <tr><th scope="row">Nova Remote</th><td data-l="Mac">New design with swipes and direct input</td><td data-l="Windows">Earlier design</td></tr>
+        <tr><th scope="row">Panes, sessions, previews, Git, dictation, themes</th><td data-l="Mac">Yes</td><td data-l="Windows">Yes</td></tr>
+        <tr><th scope="row">Shortcuts</th><td data-l="Mac"><kbd>⌘</kbd></td><td data-l="Windows"><kbd>Ctrl&nbsp;⇧</kbd> for most of them, all listed in the <kbd>Ctrl&nbsp;⇧&nbsp;K</kbd> palette</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section wrap" aria-labelledby="keys-title">
+    <div class="intro">
+      <h2 id="keys-title">Learn one shortcut, look up the rest</h2>
+      <p class="lead"><kbd>⌘&nbsp;K</kbd> searches every command, tab, theme and Claude session, and shows the keys for each. These are the ones you will use most on the Mac.</p>
+    </div>
+    <dl class="keys">
+      <div><dt>Command palette</dt><dd><kbd>⌘&nbsp;K</kbd></dd></div>
+      <div><dt>New tab</dt><dd><kbd>⌘&nbsp;T</kbd></dd></div>
+      <div><dt>Split right</dt><dd><kbd>⌘&nbsp;D</kbd></dd></div>
+      <div><dt>Split down</dt><dd><kbd>⌘&nbsp;⇧&nbsp;D</kbd></dd></div>
+      <div><dt>Add a full column</dt><dd><kbd>⌘&nbsp;⌥&nbsp;D</kbd></dd></div>
+      <div><dt>Add a full row</dt><dd><kbd>⌘&nbsp;⌥&nbsp;⇧&nbsp;D</kbd></dd></div>
+      <div><dt>Arrange in a grid</dt><dd><kbd>⌘&nbsp;⇧&nbsp;G</kbd></dd></div>
+      <div><dt>Even out pane sizes</dt><dd><kbd>⌘&nbsp;⌥&nbsp;=</kbd></dd></div>
+      <div><dt>Agents</dt><dd><kbd>⌘&nbsp;⇧&nbsp;A</kbd></dd></div>
+      <div><dt>Claude sessions</dt><dd><kbd>⌘&nbsp;⇧&nbsp;O</kbd></dd></div>
+      <div><dt>Dictation</dt><dd><kbd>⌘&nbsp;⇧&nbsp;M</kbd></dd></div>
+      <div><dt>Remote on or off</dt><dd><kbd>⌘&nbsp;⇧&nbsp;R</kbd></dd></div>
+      <div><dt>Sidebar</dt><dd><kbd>⌘&nbsp;B</kbd></dd></div>
+      <div><dt>Preview</dt><dd><kbd>⌘&nbsp;⌥&nbsp;B</kbd></dd></div>
+      <div><dt>Next theme</dt><dd><kbd>⌘&nbsp;⇧&nbsp;L</kbd></dd></div>
+      <div><dt>Quit, held down</dt><dd><kbd>⌘&nbsp;Q</kbd></dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Before you switch</h2>
+      <div>
+        <details open>
+          <summary>Is Nova Terminal free?</summary>
+          <p>Yes. Nova is a free download for Mac and Windows, with no paid plan, no account and no AI credits. The agents you run inside it, such as Claude Code, keep their own plans and prices.</p>
+        </details>
+        <details>
+          <summary>Which coding agents does Nova recognize?</summary>
+          <p>Claude Code and OpenCode on both systems, and Codex on the Mac. Nova finds them on its own by looking at the processes and session files on your computer. Any other command-line agent runs as it would in any terminal, without the state frames.</p>
+        </details>
+        <details>
+          <summary>Does Nova work with my zsh or bash setup?</summary>
+          <p>Yes. Every tab starts your shell as a login shell, so your aliases, prompt, <code>PATH</code> and plugins load as they do in Terminal.app. You can pick another shell in Settings.</p>
+        </details>
+        <details>
+          <summary>Does Nova send my code or commands anywhere?</summary>
+          <p>Nova has no analytics and no account. Two features can use the network when you turn them on: Nova Remote, which opens a tunnel or a port on your own network, and dictation, which uses Apple’s speech servers if your Mac cannot recognize the language on its own. Update checks go to GitHub.</p>
+        </details>
+        <details>
+          <summary>Is there a version for Linux or Intel Macs?</summary>
+          <p>No. Nova runs on Apple Silicon Macs with macOS 13 or newer, and on 64-bit Windows 10 and 11.</p>
+        </details>
+        <p style="padding-top: 24px">Using Warp today? <a href="warp-alternative/">See how the two compare</a>.</p>
+      </div>
+  </section>
+
+  <section class="section wrap" id="download" aria-labelledby="download-title">
+    <div class="intro"><h2 id="download-title">Get Nova</h2></div>
+    <div class="get">
+      <div>
+        <h3>Mac</h3>
+        <p><span data-version></span>Apple Silicon, macOS 13 or newer. Signed and notarized by Apple. Open the DMG, drag Nova to Applications, and it updates itself from then on.</p>
+        <a class="button main" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Mac</a>
+      </div>
+      <div>
+        <h3>Windows</h3>
+        <p><span data-version-windows></span>Windows 10 (1809 or newer) and 11, 64-bit. The installer is not code-signed yet, so SmartScreen warns you: choose More info, then Run anyway. Each file comes with a SHA-256 checksum.</p>
+        <a class="button main" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Windows</a>
+        <p class="note">Prefer not to install? <a data-download-windows-zip href="https://github.com/victoragudo/nova-terminal/releases/latest">Get the portable zip</a>.</p>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner container">
-    <div class="footer-brand">
-      <img src="assets/icon.png" width="24" height="24" alt="">
-      <span>Nova Terminal · Made in Rust by Víctor Agudo</span>
+<footer class="wrap">
+  <div class="foot">
+    <nav aria-label="Footer">
+      <a href="./">Home</a>
+      <a href="claude-code-terminal/">Terminal for Claude Code</a>
+      <a href="warp-alternative/">Warp alternative</a>
+      <a href="https://github.com/victoragudo/nova-terminal/releases">Release notes</a>
+      <a href="https://github.com/victoragudo/nova-terminal">GitHub</a>
+    </nav>
+    <div class="foot-theme">
+      <label for="page-theme">Page theme</label>
+      <select id="page-theme" data-theme-select>
+          <option value="nova-dark">Nova Dark</option>
+          <option value="nova-light">Nova Light</option>
+          <option value="enana-blanca">Enana Blanca</option>
+          <option value="kilonova">Kilonova</option>
+          <option value="andromeda">Andromeda</option>
+          <option value="solar">Solar</option>
+          <option value="aurora">Aurora</option>
+          <option value="pulsar">Púlsar</option>
+          <option value="nova-one">NovaOne</option>
+          <option value="nova-one-light">NovaOne Light</option>
+          <option value="nova-flat">Nova Flat</option>
+          <option value="nova-flat-light">Nova Flat Light</option>
+          <option value="nova-ember">Nova Ember</option>
+          <option value="nova-paper">Nova Paper</option>
+          <option value="nova-cobalt">Nova Cobalt</option>
+      </select>
     </div>
-    <ul class="footer-links">
-      <li><a data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download</a></li>
-      <li><a href="https://github.com/victoragudo/nova-terminal/releases">Releases</a></li>
-      <li><a href="warp-alternative/">Warp alternative</a></li>
-      <li><a href="claude-code-terminal/">Terminal for Claude Code</a></li>
-      <li><a href="https://github.com/victoragudo/nova-terminal">GitHub</a></li>
-    </ul>
   </div>
+  <p class="legal">Nova Terminal is made by <a href="https://github.com/victoragudo">Víctor Agudo</a>. It is an independent project, not affiliated with Anthropic, OpenAI or Warp. Claude and Claude Code are trademarks of Anthropic. Other names belong to their owners.</p>
 </footer>
 </body>
 </html>

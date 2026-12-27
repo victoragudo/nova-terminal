@@ -1,0 +1,15 @@
+# Nova Terminal
+
+> Nova is a free, native terminal for Mac (Apple Silicon, macOS 13 or newer) and Windows (10 version 1809 or newer and 11, 64-bit), written in Rust. It shows the state of every coding agent running on the computer. No account, no analytics, no AI credits. Made by Víctor Agudo.
+
+Nova has no AI model of its own. It recognizes Claude Code and OpenCode on both systems, and Codex on the Mac. On the Mac, tabs and panes are framed by agent state: needs you, working, finished, idle. There is no Linux or Intel Mac version.
+
+## Pages
+
+- [Home](https://victoragudo.github.io/nova-terminal/): features, Mac and Windows differences, shortcuts, downloads
+- [Terminal for Claude Code](https://victoragudo.github.io/nova-terminal/claude-code-terminal/): agent states, approvals, session search and resume, phone access, setup
+- [Warp alternative](https://victoragudo.github.io/nova-terminal/warp-alternative/): Nova and Warp compared, with sources, and when Warp is the better choice
+
+## Downloads
+
+- [Releases](https://github.com/victoragudo/nova-terminal/releases): Mac DMG, Windows installer and portable zip, release notes
