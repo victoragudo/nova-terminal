@@ -6,17 +6,20 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.27.1</title>
-      <sparkle:version>1.27.1</sparkle:version>
-      <sparkle:shortVersionString>1.27.1</sparkle:shortVersionString>
+      <title>Version 1.28.0</title>
+      <sparkle:version>1.28.0</sparkle:version>
+      <sparkle:shortVersionString>1.28.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Sat, 26 Dec 2026 18:12:58 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `42dba57`.
+      <pubDate>Sun, 27 Dec 2026 15:38:53 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `98035e0`.
+
+### Added
+- Add agent states to the iPhone remote and keep its view live while typing (`98035e0`)
 
 ### Changed
-- Show each agent's state on its pane in split tabs and grids (`42dba57`)
+- Build local installs with the release Xcode [skip ci] (`136497f`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.27.1/Nova-v1.27.1.dmg" sparkle:edSignature="ldluf3k/jGI4jVJL85BSyNA1dQCgx2/BBIwRmYuw7wyaWqBUKA8bfFIWVI7J3p90vLyP7evpqUoXcNDYRn2WBQ==" length="8646226" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.28.0/Nova-v1.28.0.dmg" sparkle:edSignature="LqlkgWPQ2ynmHBE7Vyany/aPZ3QrFV47GNe/kaf0oaSwkS1M2W6mcSmK0npNFH2AsViRPzqlEExBNaHl9ge2CA==" length="8648348" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
