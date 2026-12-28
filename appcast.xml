@@ -6,21 +6,20 @@
     <description>Official Nova Terminal updates.</description>
     <language>en</language>
     <item>
-      <title>Version 1.30.0</title>
-      <sparkle:version>1.30.0</sparkle:version>
-      <sparkle:shortVersionString>1.30.0</sparkle:shortVersionString>
+      <title>Version 1.31.0</title>
+      <sparkle:version>1.31.0</sparkle:version>
+      <sparkle:shortVersionString>1.31.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <pubDate>Mon, 28 Dec 2026 08:09:05 GMT</pubDate>
-      <description><![CDATA[<pre>Automated build from source commit `29cce00`.
+      <pubDate>Mon, 28 Dec 2026 09:02:38 GMT</pubDate>
+      <description><![CDATA[<pre>Automated build from source commit `b3c7926`.
 
 ### Added
-- Add a full Git workspace with staging, history, conflicts and rebase (`29cce00`)
+- Add opening folders and scripts from Finder, so Nova can be the default terminal (`b3c7926`)
 
 ### Changed
-- Publish the website only to GitHub Pages and redirect the old address [skip ci] (`de288a9`)
-- Redesign the website around the app's fifteen themes, with new captures [skip ci] (`67c8a8e`)
+- Show the Git workspace on the website, with new captures [skip ci] (`7b9cd5b`)
 </pre>]]></description>
-      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.30.0/Nova-v1.30.0.dmg" sparkle:edSignature="ztV7uTUJU8TObkvM0VweGPSExlPR5O9cslTeCG6KH0jPGCnfGM2+owXHq24NWHjqysiEORpD840g4/0+r4x/Aw==" length="10119643" type="application/octet-stream" />
+      <enclosure url="https://github.com/victoragudo/nova-terminal/releases/download/v1.31.0/Nova-v1.31.0.dmg" sparkle:edSignature="VeIkifmSolHnRKyRJrlG2QGOc48Cr97g4i/aNEJq4v+3XKiUj6zX0cccMsGFyOPApCyrjGUUWvSqNSTRCxqsAA==" length="10128093" type="application/octet-stream" />
     </item>
   </channel>
 </rss>
