@@ -86,6 +86,19 @@ function setupPaneLayouts() {
   });
 }
 
+/** The Git captures are stacked without this script; with it, the buttons show one at a time. */
+function setupViews() {
+  const buttons = document.querySelectorAll("[data-view]");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      document.querySelectorAll("[data-view-panel]").forEach((panel) => {
+        panel.classList.toggle("on", panel.dataset.viewPanel === button.dataset.view);
+      });
+    });
+  });
+}
+
 function pointLinks(selector, asset) {
   if (!asset) return;
   document.querySelectorAll(selector).forEach((link) => {
@@ -148,5 +161,6 @@ function setupMenu() {
 
 setupThemes();
 setupPaneLayouts();
+setupViews();
 setupMenu();
 showLatestRelease();

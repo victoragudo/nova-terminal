@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova Terminal: a free Mac and Windows terminal for agents</title>
-<meta name="description" content="Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.">
+<meta name="description" content="Free, native terminal for Mac and Windows. See which coding agent needs you, review and commit its changes with Git, and reply from your phone.">
 <link rel="canonical" href="https://victoragudo.github.io/nova-terminal/">
 <meta name="author" content="Víctor Agudo">
 <meta name="theme-color" content="#030208" media="(prefers-color-scheme: dark)">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nova Terminal">
 <meta property="og:title" content="The terminal that shows which agent needs you">
-<meta property="og:description" content="Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.">
+<meta property="og:description" content="Free, native terminal for Mac and Windows. See which coding agent needs you, review and commit its changes with Git, and reply from your phone.">
 <meta property="og:url" content="https://victoragudo.github.io/nova-terminal/">
 <meta property="og:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Nova Terminal on a Mac, with a coding agent waiting for an answer, next to the same session on a phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The terminal that shows which agent needs you">
-<meta name="twitter:description" content="Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.">
+<meta name="twitter:description" content="Free, native terminal for Mac and Windows. See which coding agent needs you, review and commit its changes with Git, and reply from your phone.">
 <meta name="twitter:image" content="https://victoragudo.github.io/nova-terminal/assets/og.jpg">
 
 <script>
@@ -83,6 +83,9 @@
         "https://victoragudo.github.io/nova-terminal/assets/themes/nova-dark.webp",
         "https://victoragudo.github.io/nova-terminal/assets/nova-agents.webp",
         "https://victoragudo.github.io/nova-terminal/assets/nova-sessions.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/nova-git-changes.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/nova-git-history.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/nova-git-conflict.webp",
         "https://victoragudo.github.io/nova-terminal/assets/nova-preview.webp",
         "https://victoragudo.github.io/nova-terminal/assets/remote-claude.webp"
       ],
@@ -101,9 +104,9 @@
       "@id": "https://victoragudo.github.io/nova-terminal/#page",
       "url": "https://victoragudo.github.io/nova-terminal/",
       "name": "Nova Terminal: a free Mac and Windows terminal for agents",
-      "description": "Free, native terminal for Mac and Windows. See which Claude Code or OpenCode session needs you, split panes, preview files and reply from your phone.",
+      "description": "Free, native terminal for Mac and Windows. See which coding agent needs you, review and commit its changes with Git, and reply from your phone.",
       "inLanguage": "en",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "isPartOf": {
         "@id": "https://victoragudo.github.io/nova-terminal/#website"
       },
@@ -130,6 +133,7 @@
   <button class="menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span></button>
   <nav class="links" id="site-menu" aria-label="Main">
     <a href="#agents">Agents</a>
+    <a href="#git">Git</a>
     <a href="#remote">Remote</a>
     <a href="claude-code-terminal/">For Claude Code</a>
     <a href="warp-alternative/">Compare with Warp</a>
@@ -215,6 +219,58 @@
       </picture>
   </section>
 
+  <section class="section wrap" id="git" aria-labelledby="git-title">
+    <div class="intro">
+      <h2 id="git-title">Read what the agent changed, then commit it</h2>
+      <p class="lead">A full Git workspace follows the folder of each tab. Press <kbd>⌃&nbsp;⌘&nbsp;Return</kbd> to give it the whole window, and again to go back to the terminal.</p>
+    </div>
+    <div class="views">
+      <div class="arrange-tools" role="group" aria-label="Choose a Git view">
+        <button type="button" data-view="changes" aria-pressed="true"><i style="--i: url(assets/icons/changes.svg)"></i>Changes</button>
+        <button type="button" data-view="history" aria-pressed="false"><i style="--i: url(assets/icons/history.svg)"></i>History</button>
+        <button type="button" data-view="conflict" aria-pressed="false"><i style="--i: url(assets/icons/conflict.svg)"></i>Conflicts</button>
+        <button type="button" data-view="rebase" aria-pressed="false"><i style="--i: url(assets/icons/rebase.svg)"></i>Rebase</button>
+      </div>
+      <figure data-view-panel="changes" class="on">
+        <picture class="shot" data-shot="assets/nova-git-changes">
+          <source media="(prefers-color-scheme: light)" srcset="assets/nova-git-changes-light-960.webp 960w, assets/nova-git-changes-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+          <img src="assets/nova-git-changes.webp" srcset="assets/nova-git-changes-960.webp 960w, assets/nova-git-changes.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="Staged and unstaged files next to the diff of a Rust file, with a commit message ready" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Stage a file, a hunk or only the lines you pick. The half circle marks a file that is only partly staged.</figcaption>
+      </figure>
+      <figure data-view-panel="history">
+        <picture class="shot" data-shot="assets/nova-git-history">
+          <source media="(prefers-color-scheme: light)" srcset="assets/nova-git-history-light-960.webp 960w, assets/nova-git-history-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+          <img src="assets/nova-git-history.webp" srcset="assets/nova-git-history-960.webp 960w, assets/nova-git-history.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="A commit graph with branches and tags, and the message and diff of the selected commit" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Search every commit, follow one file through time, or see who wrote each line.</figcaption>
+      </figure>
+      <figure data-view-panel="conflict">
+        <picture class="shot" data-shot="assets/nova-git-conflict">
+          <source media="(prefers-color-scheme: light)" srcset="assets/nova-git-conflict-light-960.webp 960w, assets/nova-git-conflict-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+          <img src="assets/nova-git-conflict.webp" srcset="assets/nova-git-conflict-960.webp 960w, assets/nova-git-conflict.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="A merge conflict with the current branch and the incoming one side by side, and the result below" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Take one side, the other or both, or write the result by hand. A merge you regret can be aborted from the same bar.</figcaption>
+      </figure>
+      <figure data-view-panel="rebase">
+        <picture class="shot" data-shot="assets/nova-git-rebase">
+          <source media="(prefers-color-scheme: light)" srcset="assets/nova-git-rebase-light-960.webp 960w, assets/nova-git-rebase-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+          <img src="assets/nova-git-rebase.webp" srcset="assets/nova-git-rebase-960.webp 960w, assets/nova-git-rebase.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="Seven commits in a rebase plan, one folded into another and one dropped, with a preview of the result" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Reorder, join, reword or drop commits, and read the resulting history before you rewrite anything.</figcaption>
+      </figure>
+    </div>
+    <dl class="facts">
+      <div><dt>Undo where Git has none</dt><dd>Discarded files, a deleted branch, a dropped stash or a finished rebase come back with <kbd>⌘&nbsp;Z</kbd>.</dd></div>
+      <div><dt>Your own Git</dt><dd>Nova runs the <code>git</code> you have installed, so your hooks, commit signing and saved passwords work as they do in the shell.</dd></div>
+      <div><dt>Nothing hidden</dt><dd>The Activity list shows every command Nova ran for you, with passwords and tokens taken out.</dd></div>
+      <div><dt>The rest of the repository</dt><dd>Branches, remotes, stashes, tags, worktrees and submodules each have their own list and actions.</dd></div>
+      <div><dt>Diffs you can read</dt><dd>One column or two, with syntax colors and the changed words marked. Pictures are compared side by side or with a slider.</dd></div>
+      <div><dt>Where it suits you</dt><dd>Keep it under the file tree, dock it at the right or at the bottom, or open it over the whole window.</dd></div>
+    </dl>
+    <p class="note" style="margin-top: 32px">This is the Mac version, new in 1.30. Windows still has the earlier panel, with status, branches, commit, pull and push.</p>
+  </section>
+
   <section class="section remote" id="remote" aria-labelledby="remote-title">
     <div class="wrap">
       <div class="intro">
@@ -270,13 +326,13 @@
 
   <section class="section wrap" aria-labelledby="files-title">
     <div class="intro">
-      <h2 id="files-title">See what the agent changed without leaving the window</h2>
-      <p class="lead">The file tree follows you when you <code>cd</code>. Click a file to preview it, check its Git status, then commit and push from the same sidebar.</p>
+      <h2 id="files-title">Look inside any file without opening an editor</h2>
+      <p class="lead">The file tree follows you when you <code>cd</code> and marks what Git sees as changed. Click a file to preview it beside the shell.</p>
     </div>
     <figure>
       <picture class="shot" data-shot="assets/nova-preview">
         <source media="(prefers-color-scheme: light)" srcset="assets/nova-preview-light-960.webp 960w, assets/nova-preview-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
-        <img src="assets/nova-preview.webp" srcset="assets/nova-preview-960.webp 960w, assets/nova-preview.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="A Git diff in the terminal, the file tree on the left and a Rust file previewed on the right" loading="lazy" decoding="async">
+        <img src="assets/nova-preview.webp" srcset="assets/nova-preview-960.webp 960w, assets/nova-preview.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="A Git log in the terminal, the file tree and the Git panel on the left, and a Rust file previewed on the right" loading="lazy" decoding="async">
       </picture>
       <figcaption>Previews cover code, images, SVG, PDF, zip archives and raw bytes. Hold <kbd>⌘</kbd> and click any path in the terminal to open it.</figcaption>
     </figure>
@@ -313,7 +369,7 @@ Then fix it</pre>
       <p><strong>Drawing never waits for the shell.</strong> Each frame copies the visible screen and releases it at once, so a flood of output does not freeze the window.</p>
       <p><strong>The background lives on its own.</strong> The nebula runs on the graphics chip at half resolution and about 30 frames a second. The rest of the window redraws only when something changes.</p>
       <p><strong>It rests when you look away.</strong> Every animation stops while the window is inactive. Five of the themes have no animation at all.</p>
-      <p><strong>It is small.</strong> The Mac download is under 10 MB, fonts and images included. There is no Electron and no browser engine inside.</p>
+      <p><strong>It is small.</strong> The Mac download is about 10 MB, fonts and images included. There is no Electron and no browser engine inside.</p>
     </div>
   </section>
 
@@ -330,7 +386,8 @@ Then fix it</pre>
         <tr><th scope="row">Agents view</th><td data-l="Mac">Claude Code, OpenCode and Codex</td><td data-l="Windows">Claude Code and OpenCode</td></tr>
         <tr><th scope="row">State frames on tabs</th><td data-l="Mac">Yes</td><td data-l="Windows">Not yet</td></tr>
         <tr><th scope="row">Nova Remote</th><td data-l="Mac">New design with swipes and direct input</td><td data-l="Windows">Earlier design</td></tr>
-        <tr><th scope="row">Panes, sessions, previews, Git, dictation, themes</th><td data-l="Mac">Yes</td><td data-l="Windows">Yes</td></tr>
+        <tr><th scope="row">Git</th><td data-l="Mac">Full workspace: history, conflicts, rebase and undo</td><td data-l="Windows">Status, branches, commit, pull and push</td></tr>
+        <tr><th scope="row">Panes, sessions, previews, dictation, themes</th><td data-l="Mac">Yes</td><td data-l="Windows">Yes</td></tr>
         <tr><th scope="row">Shortcuts</th><td data-l="Mac"><kbd>⌘</kbd></td><td data-l="Windows"><kbd>Ctrl&nbsp;⇧</kbd> for most of them, all listed in the <kbd>Ctrl&nbsp;⇧&nbsp;K</kbd> palette</td></tr>
       </tbody>
     </table>
@@ -352,6 +409,8 @@ Then fix it</pre>
       <div><dt>Even out pane sizes</dt><dd><kbd>⌘&nbsp;⌥&nbsp;=</kbd></dd></div>
       <div><dt>Agents</dt><dd><kbd>⌘&nbsp;⇧&nbsp;A</kbd></dd></div>
       <div><dt>Claude sessions</dt><dd><kbd>⌘&nbsp;⇧&nbsp;O</kbd></dd></div>
+      <div><dt>Show or hide Git</dt><dd><kbd>⌃&nbsp;⌘&nbsp;G</kbd></dd></div>
+      <div><dt>Git in the whole window</dt><dd><kbd>⌃&nbsp;⌘&nbsp;Return</kbd></dd></div>
       <div><dt>Dictation</dt><dd><kbd>⌘&nbsp;⇧&nbsp;M</kbd></dd></div>
       <div><dt>Remote on or off</dt><dd><kbd>⌘&nbsp;⇧&nbsp;R</kbd></dd></div>
       <div><dt>Sidebar</dt><dd><kbd>⌘&nbsp;B</kbd></dd></div>
@@ -373,12 +432,16 @@ Then fix it</pre>
           <p>Claude Code and OpenCode on both systems, and Codex on the Mac. Nova finds them on its own by looking at the processes and session files on your computer. Any other command-line agent runs as it would in any terminal, without the state frames.</p>
         </details>
         <details>
+          <summary>Do I still need a separate Git app?</summary>
+          <p>For everyday work on the Mac, probably not: Nova covers staging, history, branches, conflicts and rebases. It does not open or review pull requests, so that part stays on GitHub, GitLab or wherever your code lives.</p>
+        </details>
+        <details>
           <summary>Does Nova work with my zsh or bash setup?</summary>
           <p>Yes. Every tab starts your shell as a login shell, so your aliases, prompt, <code>PATH</code> and plugins load as they do in Terminal.app. You can pick another shell in Settings.</p>
         </details>
         <details>
           <summary>Does Nova send my code or commands anywhere?</summary>
-          <p>Nova has no analytics and no account. Two features can use the network when you turn them on: Nova Remote, which opens a tunnel or a port on your own network, and dictation, which uses Apple’s speech servers if your Mac cannot recognize the language on its own. Update checks go to GitHub.</p>
+          <p>Nova has no analytics and no account. Two features can use the network when you turn them on: Nova Remote, which opens a tunnel or a port on your own network, and dictation, which uses Apple’s speech servers if your Mac cannot recognize the language on its own. Git talks only to your own remotes. Update checks go to GitHub.</p>
         </details>
         <details>
           <summary>Is there a version for Linux or Intel Macs?</summary>

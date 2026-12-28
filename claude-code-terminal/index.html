@@ -103,7 +103,7 @@
       "name": "Terminal for Claude Code on Mac and Windows: Nova Terminal",
       "description": "See which Claude Code session needs you, approve prompts in one view, resume any past conversation and reply from your phone. Free for Mac and Windows.",
       "inLanguage": "en",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "isPartOf": {
         "@id": "https://victoragudo.github.io/nova-terminal/#website"
       },
@@ -164,7 +164,7 @@
           <a class="button main" data-download href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Mac</a>
           <a class="button" data-download-windows href="https://github.com/victoragudo/nova-terminal/releases/latest">Download for Windows</a>
         </div>
-    <p class="note">Updated <time datetime="2026-12-27">December 27, 2026</time> by Víctor Agudo, who develops Nova.</p>
+    <p class="note">Updated <time datetime="2026-12-28">December 28, 2026</time> by Víctor Agudo, who develops Nova.</p>
   </section>
 
   <article class="prose wrap">
@@ -190,6 +190,16 @@
         <img src="../assets/nova-agents.webp" srcset="../assets/nova-agents-960.webp 960w, ../assets/nova-agents.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="The Agents view: Claude Code asks to run the tests, with Approve and Interrupt buttons" loading="lazy" decoding="async">
       </picture>
       <figcaption>The real Agents view, with demo projects.</figcaption>
+    </figure>
+
+    <h2 id="review">Review what Claude changed, then commit</h2>
+    <p>On the Mac, press <kbd>⌃&nbsp;⌘&nbsp;Return</kbd> and the Git workspace opens over the terminal, on the repository of that tab. Read the diff, stage only the hunks or lines you agree with, discard the rest and commit. If you discard too much, <kbd>⌘&nbsp;Z</kbd> brings it back.</p>
+    <figure>
+      <picture class="shot" data-shot="../assets/nova-git-changes">
+        <source media="(prefers-color-scheme: light)" srcset="../assets/nova-git-changes-light-960.webp 960w, ../assets/nova-git-changes-light.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px">
+        <img src="../assets/nova-git-changes.webp" srcset="../assets/nova-git-changes-960.webp 960w, ../assets/nova-git-changes.webp 1920w" sizes="(max-width: 640px) 740px, (max-width: 1320px) 92vw, 1224px" width="1920" height="1200" alt="The Git workspace with the files Claude edited, the diff of one of them and a commit message ready" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Two files staged, five changes left out of the commit. <a href="../#git">See the rest of the Git workspace</a>.</figcaption>
     </figure>
 
     <h2 id="sessions">Find and resume any Claude Code session</h2>
