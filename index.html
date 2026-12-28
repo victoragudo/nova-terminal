@@ -87,6 +87,7 @@
         "https://victoragudo.github.io/nova-terminal/assets/nova-git-history.webp",
         "https://victoragudo.github.io/nova-terminal/assets/nova-git-conflict.webp",
         "https://victoragudo.github.io/nova-terminal/assets/nova-preview.webp",
+        "https://victoragudo.github.io/nova-terminal/assets/nova-finder.webp",
         "https://victoragudo.github.io/nova-terminal/assets/remote-claude.webp"
       ],
       "isAccessibleForFree": true,
@@ -338,6 +339,20 @@
     </figure>
   </section>
 
+  <section class="section wrap beside" id="finder" aria-labelledby="finder-title">
+    <div class="copy">
+      <h2 id="finder-title">Go from a Finder window to a shell</h2>
+      <p>Right-click a file, a folder or the empty space of a window and choose <strong>Open Terminal Here</strong>. Nova opens a tab in that folder.</p>
+      <p>You can also make Nova your default terminal, so <code>.command</code> files and other scripts run in a tab of their own.</p>
+      <p>You turn on each one in Settings › General. <code>open -a Nova</code> followed by a folder works without them.</p>
+      <p class="note">On the Mac only, new in 1.32.</p>
+    </div>
+      <picture class="shot" data-shot="assets/nova-finder">
+        <source media="(prefers-color-scheme: light)" srcset="assets/nova-finder-light-960.webp 960w, assets/nova-finder-light.webp 1390w" sizes="(max-width: 640px) 560px, (max-width: 900px) 92vw, 820px">
+        <img src="assets/nova-finder.webp" srcset="assets/nova-finder-960.webp 960w, assets/nova-finder.webp 1390w" sizes="(max-width: 640px) 560px, (max-width: 900px) 92vw, 820px" width="1390" height="988" alt="The General page of Settings, with a button to make Nova the default terminal and a switch for Open Terminal Here in Finder" loading="lazy" decoding="async">
+      </picture>
+  </section>
+
   <section class="section wrap" aria-labelledby="voice-title">
     <div class="intro">
       <h2 id="voice-title">Say it, and Nova writes it the right way</h2>
@@ -387,6 +402,7 @@ Then fix it</pre>
         <tr><th scope="row">State frames on tabs</th><td data-l="Mac">Yes</td><td data-l="Windows">Not yet</td></tr>
         <tr><th scope="row">Nova Remote</th><td data-l="Mac">New design with swipes and direct input</td><td data-l="Windows">Earlier design</td></tr>
         <tr><th scope="row">Git</th><td data-l="Mac">Full workspace: history, conflicts, rebase and undo</td><td data-l="Windows">Status, branches, commit, pull and push</td></tr>
+        <tr><th scope="row">Finder menu and default terminal</th><td data-l="Mac">Yes</td><td data-l="Windows">No</td></tr>
         <tr><th scope="row">Panes, sessions, previews, dictation, themes</th><td data-l="Mac">Yes</td><td data-l="Windows">Yes</td></tr>
         <tr><th scope="row">Shortcuts</th><td data-l="Mac"><kbd>⌘</kbd></td><td data-l="Windows"><kbd>Ctrl&nbsp;⇧</kbd> for most of them, all listed in the <kbd>Ctrl&nbsp;⇧&nbsp;K</kbd> palette</td></tr>
       </tbody>

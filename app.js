@@ -21,7 +21,7 @@ function showCaptures(theme) {
     const base = picture.dataset.shot;
     const name = base.endsWith("themes/") ? theme : LIGHT_THEMES.has(theme) ? "-light" : "";
     picture.querySelectorAll("source").forEach((source) => source.remove());
-    image.srcset = `${base}${name}-960.webp 960w, ${base}${name}.webp 1920w`;
+    image.srcset = `${base}${name}-960.webp 960w, ${base}${name}.webp ${image.getAttribute("width")}w`;
     image.src = `${base}${name}.webp`;
   });
 }

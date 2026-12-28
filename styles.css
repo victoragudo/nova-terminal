@@ -493,6 +493,7 @@ footer { margin-top: var(--gap); padding-block: 40px 56px; border-top: 1px solid
   .shot[data-shot$="agents"] img { margin-left: 0; }
   .shot[data-shot$="sessions"] img { margin-left: -100px; }
   .shot[data-shot$="preview"] img { margin-left: calc(100% - 736px); }
+  .shot[data-shot$="finder"] img { width: 560px; margin-left: 0; }
   .shot[data-shot*="nova-git"] img { margin-left: -103px; }
   .shot[data-shot$="git-conflict"] img { margin-left: -277px; }
   .views .arrange-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

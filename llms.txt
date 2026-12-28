@@ -6,9 +6,11 @@ Nova has no AI model of its own. It recognizes Claude Code and OpenCode on both 
 
 Since version 1.30, the Mac app has a full Git workspace that runs the `git` installed on the computer: staging by file, hunk or line, history with its graph, blame, branches, stashes, tags, worktrees, submodules, a conflict editor, interactive rebase, and undo for discarded files, deleted branches, dropped stashes and rebases. It does not handle pull requests. The Windows app has a simpler Git panel: status, branches, commit, pull and push.
 
+Since version 1.32, the Mac app can add "Open Terminal Here" to Finder's right-click menu and can be the default terminal, which runs `.command` files and other scripts in a Nova tab. Both are turned on in Settings › General.
+
 ## Pages
 
-- [Home](https://victoragudo.github.io/nova-terminal/): features, Git workspace, Mac and Windows differences, shortcuts, downloads
+- [Home](https://victoragudo.github.io/nova-terminal/): features, Git workspace, Finder menu, Mac and Windows differences, shortcuts, downloads
 - [Terminal for Claude Code](https://victoragudo.github.io/nova-terminal/claude-code-terminal/): agent states, approvals, session search and resume, phone access, setup
 - [Warp alternative](https://victoragudo.github.io/nova-terminal/warp-alternative/): Nova and Warp compared, with sources, and when Warp is the better choice
 
